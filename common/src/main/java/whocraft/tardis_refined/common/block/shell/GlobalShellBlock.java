@@ -32,8 +32,8 @@ import whocraft.tardis_refined.common.capability.tardis.TardisLevelOperator;
 import whocraft.tardis_refined.common.tardis.manager.SettingsHandler;
 import whocraft.tardis_refined.common.tardis.themes.ShellTheme;
 import whocraft.tardis_refined.compat.ModCompatChecker;
+import whocraft.tardis_refined.compat.SublevelAccessor;
 import whocraft.tardis_refined.compat.portals.ImmersivePortals;
-import whocraft.tardis_refined.compat.valkyrienskies.VSHelper;
 import whocraft.tardis_refined.registry.RegistrySupplier;
 import whocraft.tardis_refined.registry.TRUpgrades;
 
@@ -130,7 +130,7 @@ public class GlobalShellBlock extends ShellBaseBlock {
             if (
                     !TRConfig.COMMON.IP_VS_COLLISION.get() &&
                     ModCompatChecker.immersivePortals() && ImmersivePortals.isTeleportingPortalPresent(shellBlockEntity.getTardisId()) &&
-                    ModCompatChecker.valkyrienSkies() && VSHelper.isBlockInShipyard(shellBlockEntity.getLevel(), blockPos)
+                    SublevelAccessor.get().isBlockInSublevelSpace(shellBlockEntity.getLevel(), blockPos)
             ) {
                 return Shapes.empty();
             }

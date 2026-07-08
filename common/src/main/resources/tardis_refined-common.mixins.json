@@ -12,6 +12,7 @@
     "PistonBaseBlockMixin",
     "PlayerEntityMixin",
     "ServerPlayerMixin",
+    "StructureManagerAccessor",
     "VillagerGoalPackagesMixin",
     "VillagerMixin"
   ],

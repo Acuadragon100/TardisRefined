@@ -40,8 +40,8 @@ import whocraft.tardis_refined.common.tardis.manager.TardisPilotingManager;
 import whocraft.tardis_refined.common.tardis.themes.ShellTheme;
 import whocraft.tardis_refined.common.util.Platform;
 import whocraft.tardis_refined.compat.ModCompatChecker;
-import whocraft.tardis_refined.compat.valkyrienskies.VSHelper;
-import whocraft.tardis_refined.registry.RegistrySupplier;
+import whocraft.tardis_refined.compat.SublevelAccessor;
+import whocraft.tardis_refined.registry.RegistryHolder;
 import whocraft.tardis_refined.registry.TRDimensionTypes;
 
 import java.util.*;
@@ -426,15 +426,8 @@ public class ImmersivePortals {
         }
     }
 
-    private static boolean isAirship(
-            Level level,
-            BlockPos blockPos
-    ) {
-        if (ModCompatChecker.valkyrienSkies()) {
-            return VSHelper.isBlockOnShip(level, blockPos);
-        }
-
-        return false;
+    private static boolean isAirship(Level level, BlockPos blockPos) {
+        return SublevelAccessor.get().isBlockInSublevel(level, blockPos);
     }
 
     private static PositionHolder getPortalPosition(
@@ -451,32 +444,11 @@ public class ImmersivePortals {
         Vec3 axisH =
                 Vec3.atLowerCornerOf(Direction.UP.getNormal());
 
-        if (ModCompatChecker.valkyrienSkies()) {
-            axisW = VSHelper.toWorldRotation(
-                    level,
-                    blockPos,
-                    axisW
-            );
-
-            axisH = VSHelper.toWorldRotation(
-                    level,
-                    blockPos,
-                    axisH
-            );
-
-            doorPos = VSHelper.toWorldPosition(
-                    level,
-                    blockPos,
-                    doorPos
-            );
-        }
-
-        return new PositionHolder(
-                doorPos,
-                axisW,
-                axisH,
-                isAirship(level, blockPos)
-        );
+        var sub = SublevelAccessor.get();
+        axisW = sub.toMainLevelRotation(level, blockPos, axisW);
+        axisH = sub.toMainLevelRotation(level, blockPos, axisH);
+        doorPos = sub.toMainLevelPosition(level, blockPos, doorPos);
+        return new PositionHolder(doorPos, axisW, axisH, isAirship(level, blockPos));
     }
 
     private static PositionHolder getHorizontalPortalPosition(
@@ -491,32 +463,11 @@ public class ImmersivePortals {
                 ? new Vec3(0, 0, -1)
                 : new Vec3(0, 0, 1);
 
-        if (ModCompatChecker.valkyrienSkies()) {
-            axisW = VSHelper.toWorldRotation(
-                    level,
-                    blockPos,
-                    axisW
-            );
-
-            axisH = VSHelper.toWorldRotation(
-                    level,
-                    blockPos,
-                    axisH
-            );
-
-            doorPos = VSHelper.toWorldPosition(
-                    level,
-                    blockPos,
-                    doorPos
-            );
-        }
-
-        return new PositionHolder(
-                doorPos,
-                axisW,
-                axisH,
-                isAirship(level, blockPos)
-        );
+        var sub = SublevelAccessor.get();
+        axisW = sub.toMainLevelRotation(level, blockPos, axisW);
+        axisH = sub.toMainLevelRotation(level, blockPos, axisH);
+        doorPos = sub.toMainLevelPosition(level, blockPos, doorPos);
+        return new PositionHolder(doorPos, axisW, axisH, isAirship(level, blockPos));
     }
 
     private static Vec3 getPortalPosForBlockPos(

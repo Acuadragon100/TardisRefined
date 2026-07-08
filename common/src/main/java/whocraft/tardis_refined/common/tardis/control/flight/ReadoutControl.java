@@ -10,8 +10,7 @@ import whocraft.tardis_refined.common.tardis.TardisNavLocation;
 import whocraft.tardis_refined.common.tardis.themes.ConsoleTheme;
 import whocraft.tardis_refined.common.util.MiscHelper;
 import whocraft.tardis_refined.common.util.PlayerUtil;
-import whocraft.tardis_refined.compat.ModCompatChecker;
-import whocraft.tardis_refined.compat.valkyrienskies.VSHelper;
+import whocraft.tardis_refined.compat.SublevelAccessor;
 import whocraft.tardis_refined.constants.ModMessages;
 
 import java.util.Locale;
@@ -33,10 +32,8 @@ public class ReadoutControl extends whocraft.tardis_refined.common.tardis.contro
     public boolean onLeftClick(TardisLevelOperator operator, ConsoleTheme theme, ControlEntity controlEntity, Player player) {
 
         TardisNavLocation currentPosition = operator.getPilotingManager().getCurrentLocation();
-        if (ModCompatChecker.valkyrienSkies()) {
-            currentPosition = VSHelper.toWorldLocation(currentPosition);
-        }
-        PlayerUtil.sendMessage(player, Component.translatable(ModMessages.CURRENT).append(" - X: " + currentPosition.getPosition().getX() + " Y: " + currentPosition.getPosition().getY() + " Z: " + currentPosition.getPosition().getZ() + " F: " + directionName(currentPosition.getDirection()) + " D: ").append(MiscHelper.getTranslatableDimensionName(currentPosition.getDimensionKey())), true);
+        currentPosition = SublevelAccessor.get().toMainLevelLocation(currentPosition);
+        PlayerUtil.sendMessage(player, Component.translatable(ModMessages.CURRENT).append(" - X: " + currentPosition.getPosition().getX() + " Y: " + currentPosition.getPosition().getY() + " Z: " + currentPosition.getPosition().getZ() + " F: " + currentPosition.getDirection().getName() + " D: " + currentPosition.getDimensionKey().location().getPath()), true);
 
 
         return true;
@@ -46,10 +43,8 @@ public class ReadoutControl extends whocraft.tardis_refined.common.tardis.contro
     public boolean onRightClick(TardisLevelOperator operator, ConsoleTheme theme, ControlEntity controlEntity, Player player) {
 
         TardisNavLocation targetLocation = operator.getPilotingManager().getTargetLocation();
-        if (ModCompatChecker.valkyrienSkies()) {
-            targetLocation = VSHelper.toWorldLocation(targetLocation);
-        }
-        PlayerUtil.sendMessage(player, Component.translatable(ModMessages.DESTINATION).append(" - X: " + targetLocation.getPosition().getX() + " Y: " + targetLocation.getPosition().getY() + " Z: " + targetLocation.getPosition().getZ() + " F: " + directionName(targetLocation.getDirection()) + " D: ").append(MiscHelper.getTranslatableDimensionName(targetLocation.getDimensionKey())), true);
+        targetLocation = SublevelAccessor.get().toMainLevelLocation(targetLocation);
+        PlayerUtil.sendMessage(player, Component.translatable(ModMessages.DESTINATION).append(" - X: " + targetLocation.getPosition().getX() + " Y: " + targetLocation.getPosition().getY() + " Z: " + targetLocation.getPosition().getZ() + " F: " + targetLocation.getDirection().getName() + " D: " + targetLocation.getDimensionKey().location().getPath()), true);
 
         return true;
     }

@@ -29,8 +29,9 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import whocraft.tardis_refined.TardisRefined;
 import whocraft.tardis_refined.common.world.ChunkGenerators;
 import whocraft.tardis_refined.compat.ModCompatChecker;
-import whocraft.tardis_refined.compat.valkyrienskies.VSHelper;
+import whocraft.tardis_refined.compat.SublevelAccessor;
 import whocraft.tardis_refined.constants.TardisDimensionConstants;
+import whocraft.tardis_refined.mixin.StructureManagerAccessor;
 import whocraft.tardis_refined.registry.TRARSStructurePieceRegistry;
 import whocraft.tardis_refined.registry.TRBlockRegistry;
 
@@ -201,10 +202,8 @@ public class TardisChunkGenerator extends ChunkGenerator {
             placedMainFloors |= placeIfCorrectChunk(random, pLevel, settings, pChunk.getPos(), room);
         }
 
-        if (ModCompatChecker.valkyrienSkies()) {
-            if (VSHelper.isChunkInShipyard(pChunk.getPos())) {
-                return;
-            }
+        if (SublevelAccessor.get().isChunkInSublevelSpace(pLevel.getLevel(), pChunk.getPos())) {
+            return;
         }
 
         var arsReferencePos = get3x3ARSReferencePos(pChunk.getPos());
@@ -270,11 +269,9 @@ public class TardisChunkGenerator extends ChunkGenerator {
     }
 
     @Override
-    public CompletableFuture<ChunkAccess> fillFromNoise(Executor executor, Blender blender, RandomState randomState, StructureManager structureManager, ChunkAccess access) {
-        if (ModCompatChecker.valkyrienSkies()) {
-            if (VSHelper.isChunkInShipyard(access.getPos())) {
-                return CompletableFuture.completedFuture(access);
-            }
+    public CompletableFuture<ChunkAccess> fillFromNoise(Blender blender, RandomState randomState, StructureManager structureManager, ChunkAccess access) {
+        if (((StructureManagerAccessor) structureManager).getLevel() instanceof Level l && SublevelAccessor.get().isChunkInSublevelSpace(l, access.getPos())) {
+            return CompletableFuture.completedFuture(access);
         }
         // Flatworlds appear to use this function instead of the surface.
         BlockPos cornerPos = new BlockPos(access.getPos().getMinBlockX(), TardisDimensionConstants.TARDIS_ROOT_GENERATION_MIN_HEIGHT - 5, access.getPos().getMinBlockZ());

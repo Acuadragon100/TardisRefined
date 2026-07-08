@@ -26,8 +26,8 @@ import whocraft.tardis_refined.common.tardis.themes.ShellTheme;
 import whocraft.tardis_refined.common.util.DimensionUtil;
 import whocraft.tardis_refined.common.util.PlayerUtil;
 import whocraft.tardis_refined.compat.ModCompatChecker;
+import whocraft.tardis_refined.compat.SublevelAccessor;
 import whocraft.tardis_refined.compat.portals.ImmersivePortals;
-import whocraft.tardis_refined.compat.valkyrienskies.VSHelper;
 import whocraft.tardis_refined.constants.ModMessages;
 import whocraft.tardis_refined.constants.NbtConstants;
 import whocraft.tardis_refined.patterns.ShellPattern;
@@ -82,10 +82,10 @@ public class GlobalShellBlockEntity extends ShellBaseBlockEntity {
     @Override
     public void tick(Level level, BlockPos blockPos, BlockState blockState, ShellBaseBlockEntity blockEntity) {
         super.tick(level, blockPos, blockState, blockEntity);
-	    //noinspection ConstantValue IntelliJ got confused by this for some reason...
-	    if (
+        //noinspection ConstantValue IntelliJ got confused by this for some reason...
+        if (
                 !level.isClientSide() &&
-                ModCompatChecker.valkyrienSkies() && VSHelper.isBlockInShipyard(level, blockPos) &&
+                SublevelAccessor.get().isBlockInSublevelSpace(level, blockPos) &&
                 ModCompatChecker.immersivePortals() && ImmersivePortals.doPortalsExistForTardis(TARDIS_ID)
         ) {
             TardisLevelOperator.get(DimensionUtil.getLevel(blockEntity.TARDIS_ID)).ifPresent(ImmersivePortals::updatePortalPositions);
