@@ -7,7 +7,6 @@ import whocraft.tardis_refined.common.tardis.TardisNavLocation;
 import whocraft.tardis_refined.common.util.MiscHelper;
 import whocraft.tardis_refined.common.util.Platform;
 import whocraft.tardis_refined.compat.ModCompatChecker;
-import whocraft.tardis_refined.compat.valkyrienskies.VSHelper;
 import whocraft.tardis_refined.constants.ModMessages;
 
 import java.util.ArrayList;
@@ -20,11 +19,7 @@ public final class TardisDisplayLines {
     }
 
     public static TardisNavLocation currentLocation(TardisLevelOperator operator) {
-        TardisNavLocation currentLoc = operator.getPilotingManager().getCurrentLocation();
-        if (ModCompatChecker.valkyrienSkies() && Platform.getServer() != null) {
-            currentLoc = VSHelper.toWorldLocation(currentLoc);
-        }
-        return currentLoc;
+        return operator.getPilotingManager().getCurrentLocation();
     }
 
     public static TardisNavLocation destination(TardisLevelOperator operator) {
@@ -35,7 +30,7 @@ public final class TardisDisplayLines {
         List<MutableComponent> list = new ArrayList<>();
         TardisNavLocation currentLoc = currentLocation(operator);
         list.add(Component.translatable(ModMessages.IN_FLIGHT, operator.getPilotingManager().isInFlight()));
-        list.add(Component.translatable(ModMessages.POSITION, currentLoc.getPosition().toShortString()));
+        list.add(Component.translatable(ModMessages.POSITION, currentLoc.getRealPosition().toShortString()));
         list.add(Component.translatable(ModMessages.DIMENSION, MiscHelper.getTranslatableDimensionName(currentLoc.getDimensionKey())));
         list.add(fuel(operator));
         list.add(Component.translatable(ModMessages.SHELL, operator.getAestheticHandler().getShellTheme().getPath()));
@@ -45,8 +40,8 @@ public final class TardisDisplayLines {
 
     public static List<MutableComponent> navLocation(TardisNavLocation location) {
         List<MutableComponent> components = new ArrayList<>();
-        components.add(Component.translatable(ModMessages.POSITION, location.getPosition().toShortString()));
-        components.add(Component.translatable(ModMessages.DIRECTION, location.getDirection().getName()));
+        components.add(Component.translatable(ModMessages.POSITION, location.getRealPosition().toShortString()));
+        components.add(Component.translatable(ModMessages.DIRECTION, location.getRealDirection().getName()));
         components.add(Component.translatable(ModMessages.DIMENSION, MiscHelper.getTranslatableDimensionName(location.getDimensionKey())));
         return components;
     }

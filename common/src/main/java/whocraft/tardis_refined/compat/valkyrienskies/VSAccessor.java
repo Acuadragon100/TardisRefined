@@ -1,9 +1,12 @@
 package whocraft.tardis_refined.compat.valkyrienskies;
 
+import com.google.common.collect.Iterables;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Position;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec2;
@@ -15,14 +18,10 @@ import org.valkyrienskies.core.api.ships.Ship;
 import org.valkyrienskies.mod.common.VS2ChunkAllocator;
 import org.valkyrienskies.mod.common.VSGameUtilsKt;
 import org.valkyrienskies.mod.common.util.VectorConversionsMCKt;
-import whocraft.tardis_refined.common.tardis.TardisNavLocation;
 import whocraft.tardis_refined.compat.SublevelAccessor;
 
-import java.util.function.Consumer;
-import java.util.List;
 import java.util.stream.Stream;
 
-//Dummy code which might become useful again in the future.
 public class VSAccessor implements SublevelAccessor {
     public static class VSShip implements Sublevel {
 
@@ -40,7 +39,26 @@ public class VSAccessor implements SublevelAccessor {
 
         @Override
         public Direction toSublevelDirection(Direction direction) {
-            return vectorToDirection(ship.getWorldToShip().transformDirection(directionToVector(direction)));
+            return SublevelAccessor.vectorToDirection(ship.getWorldToShip().transformDirection(SublevelAccessor.directionToVector(direction)));
+        }
+
+        @Override
+        public BlockPos toMainLevelPos(BlockPos blockPos) {
+	        Vector3d pos = SublevelAccessor.blockPosToVector(blockPos);
+	        Vector3d worldPos = ship.getShipToWorld().transformPosition(pos);
+	        return SublevelAccessor.vectorToBlockPos(worldPos);
+        }
+
+        @Override
+        public Vec3 toMainLevelPos(Vec3 vector) {
+	        Vector3d pos = VectorConversionsMCKt.toJOML(vector);
+	        Vector3d worldPos = ship.getShipToWorld().transformPosition(pos);
+	        return VectorConversionsMCKt.toMinecraft(worldPos);
+        }
+
+        @Override
+        public Vector3d toMainLevelAccurateDirection(Direction direction) {
+            return SublevelAccessor.directionToVector(direction);
         }
 
         @Override
@@ -53,7 +71,6 @@ public class VSAccessor implements SublevelAccessor {
         public boolean isHorizontalEnough() {
             var angles = ship.getTransform().getShipToWorldRotation().getEulerAnglesZYX(new Vector3d());
             return Math.abs(angles.x) < Math.PI / 2 || Math.abs(angles.z) < Math.PI / 2;
-            return false;
         }
 
     }
@@ -66,6 +83,11 @@ public class VSAccessor implements SublevelAccessor {
     @Override
     public boolean isBlockInSublevelSpace(Level level, BlockPos pos) {
         return VSGameUtilsKt.isBlockInShipyard(level, pos);
+    }
+
+    @Override
+    public boolean isBlockInSublevelSpace(Level level, Position pos) {
+	    return VSGameUtilsKt.isBlockInShipyard(level, pos.x(), pos.y(), pos.z());
     }
 
     @Override
@@ -104,17 +126,6 @@ public class VSAccessor implements SublevelAccessor {
     }
 
     @Override
-    public boolean isBlockInSublevel(Level level, BlockPos pos) {
-        Ship ship = VSGameUtilsKt.getShipManagingPos(level, pos);
-        var ships = VSGameUtilsKt.getShipsIntersecting(level, new AABB(0, 0, 0, 0, 0, 0));
-        if (ship == null) {
-            return false;
-        } else {
-            return true;
-        }
-    }
-
-    @Override
     public AABB toMainLevelAABB(Level level, BlockPos pos, AABB aabb) {
         Ship ship = VSGameUtilsKt.getShipManagingPos(level, pos);
         if (ship != null) {
@@ -144,18 +155,17 @@ public class VSAccessor implements SublevelAccessor {
     public Vector3d toMainLevelRotation(Level level, BlockPos position, Direction direction) {
         Ship ship = VSGameUtilsKt.getShipManagingPos(level, position);
         if (ship != null) {
-            return ship.getShipToWorld().transformDirection(directionToVector(direction));
+            return ship.getShipToWorld().transformDirection(SublevelAccessor.directionToVector(direction));
         } else {
-            return directionToVector(direction);
+            return SublevelAccessor.directionToVector(direction);
         }
-        return SublevelAccessor.directionToVector(direction);
     }
 
     @Override
     public Vec3 toMainLevelRotation(Level level, BlockPos position, Vec3 direction) {
         Ship ship = VSGameUtilsKt.getShipManagingPos(level, position);
         if (ship != null) {
-            return vectorToVector(ship.getShipToWorld().transformDirection(vectorToVector(direction)));
+            return SublevelAccessor.vectorToVector(ship.getShipToWorld().transformDirection(SublevelAccessor.vectorToVector(direction)));
         } else {
             return direction;
         }
@@ -163,9 +173,9 @@ public class VSAccessor implements SublevelAccessor {
 
     @Override
     public BlockPos toMainLevelPosition(Level level, BlockPos blockPos) {
-        Vector3d pos = blockPosToVector(blockPos);
+        Vector3d pos = SublevelAccessor.blockPosToVector(blockPos);
         Vector3d worldPos = VSGameUtilsKt.getWorldCoordinates(level, blockPos, pos);
-        return vectorToBlockPos(worldPos);
+        return SublevelAccessor.vectorToBlockPos(worldPos);
     }
 
     @Override
@@ -176,24 +186,10 @@ public class VSAccessor implements SublevelAccessor {
     }
 
     @Override
-    public TardisNavLocation toMainLevelLocation(TardisNavLocation input) {
-        Ship ship = VSGameUtilsKt.getShipManagingPos(input.getLevel(), input.getPosition());
-        if (ship != null) {
-            BlockPos pos = vectorToBlockPos(ship.getShipToWorld().transformPosition(blockPosToVector(input.getPosition())));
-            Direction dir = vectorToDirection(ship.getShipToWorld().transformDirection(directionToVector(input.getDirection())));
-            TardisNavLocation output = new TardisNavLocation(pos, dir, input.getLevel());
-            output.setName(input.getName());
-            return output;
-        } else {
-            return input;
-        }
-    }
-
-    @Override
     public Vec2 toMainLevelRotation(Level level, BlockPos blockPos, Vec2 rotation) {
         var ship = VSGameUtilsKt.getShipManagingPos(level, blockPos);
         if (ship != null) {
-            return vectorToRotation(ship.getShipToWorld().transformDirection(rotationToVector(rotation)));
+            return SublevelAccessor.vectorToRotation(ship.getShipToWorld().transformDirection(SublevelAccessor.rotationToVector(rotation)));
         }
         return rotation;
     }

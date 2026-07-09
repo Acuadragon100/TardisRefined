@@ -53,7 +53,7 @@ public class C2SUploadWaypoint extends MessageC2S {
         TardisLevelOperator.get(serverLevel).ifPresent(tardisLevelOperator -> {
             if (coordInputType == CoordInputType.WAYPOINT) {
                 TardisWaypointManager tardisWaypointManager = tardisLevelOperator.getTardisWaypointManager();
-                tardisWaypointManager.addWaypoint(tardisNavLocation.copy(), tardisNavLocation.getName());
+                tardisWaypointManager.addWaypoint(tardisNavLocation, tardisNavLocation.getName());
             } else {
                 TardisPilotingManager pilotManager = tardisLevelOperator.getPilotingManager();
                 pilotManager.setTargetLocation(tardisNavLocation.copy());

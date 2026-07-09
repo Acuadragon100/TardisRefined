@@ -41,7 +41,7 @@ import whocraft.tardis_refined.common.tardis.themes.ShellTheme;
 import whocraft.tardis_refined.common.util.Platform;
 import whocraft.tardis_refined.compat.ModCompatChecker;
 import whocraft.tardis_refined.compat.SublevelAccessor;
-import whocraft.tardis_refined.registry.RegistryHolder;
+import whocraft.tardis_refined.registry.RegistrySupplier;
 import whocraft.tardis_refined.registry.TRDimensionTypes;
 
 import java.util.*;
@@ -427,7 +427,7 @@ public class ImmersivePortals {
     }
 
     private static boolean isAirship(Level level, BlockPos blockPos) {
-        return SublevelAccessor.get().isBlockInSublevel(level, blockPos);
+        return SublevelAccessor.get().isBlockInSublevelSpace(level, blockPos);
     }
 
     private static PositionHolder getPortalPosition(

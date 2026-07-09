@@ -9,8 +9,6 @@ import whocraft.tardis_refined.common.entity.ControlEntity;
 import whocraft.tardis_refined.common.tardis.manager.TardisPilotingManager;
 import whocraft.tardis_refined.common.tardis.themes.ConsoleTheme;
 import whocraft.tardis_refined.common.util.PlayerUtil;
-import whocraft.tardis_refined.compat.ModCompatChecker;
-import whocraft.tardis_refined.compat.SublevelAccessor;
 
 public class RotationControl extends whocraft.tardis_refined.common.tardis.control.Control {
     public RotationControl(ResourceLocation id) {
@@ -37,7 +35,6 @@ public class RotationControl extends whocraft.tardis_refined.common.tardis.contr
             if (failIfLocked(operator, player)) { return false;}
 
             TardisPilotingManager pilotManager = operator.getPilotingManager();
-            pilotManager.setTargetLocation(SublevelAccessor.get().toMainLevelLocation(pilotManager.getTargetLocation()));
 
             Direction dir = pilotManager.getTargetLocation().getDirection();
             pilotManager.getTargetLocation().setDirection(clockwise ? dir.getClockWise() : dir.getCounterClockWise());
