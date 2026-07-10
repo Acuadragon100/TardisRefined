@@ -36,6 +36,7 @@ import whocraft.tardis_refined.common.capability.tardis.TardisLevelOperator;
 import whocraft.tardis_refined.common.protection.ProtectedZone;
 import whocraft.tardis_refined.constants.ModMessages;
 import whocraft.tardis_refined.registry.DeferredRegistry;
+import whocraft.tardis_refined.common.tardis.TardisNavLocation;
 import whocraft.tardis_refined.registry.TRBlockRegistry;
 import whocraft.tardis_refined.registry.TRDimensionTypes;
 
@@ -218,6 +219,21 @@ public class MiscHelper {
     public static String getCleanName(String name) {
         var noUnderscores = name.replace("_", " ");
         return WordUtils.capitalizeFully(noUnderscores);
+    }
+
+    public static Component getDimensionNameWithSublevel(TardisNavLocation location) {
+        return getDimensionNameWithSublevel(location, ", ");
+    }
+
+    public static Component getDimensionNameWithSublevel(TardisNavLocation location, String divider) {
+        return getDimensionNameWithSublevel(location, Component.literal(divider));
+    }
+
+    public static Component getDimensionNameWithSublevel(TardisNavLocation location, Component divider) {
+        var name = getTranslatableDimensionName(location.getDimensionKey());
+        return location.getSublevelMeta().map(
+				data -> (Component) name.copy().append(divider).append(data)
+        ).orElse(name);
     }
 
     public static DamageSource getDamageSource(ServerLevel level, ResourceKey<DamageType> damageTypeResourceKey) {
