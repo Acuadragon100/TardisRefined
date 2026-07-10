@@ -246,8 +246,8 @@ public class TardisNavLocation {
         return this;
     }
 
-    public Optional<Component> getSublevelMeta() {
-        return sublevelCache.flatMap(SublevelData::metadata);
+    public Optional<Component> getSublevelDescription() {
+        return sublevelCache.flatMap(SublevelData::description);
     }
 
     public String getName() {
@@ -336,7 +336,7 @@ public class TardisNavLocation {
         @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
         private Optional<Direction> visualDirection;
         @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
-        private Optional<Component> metadata;
+        private Optional<Component> description;
 
         public static final Codec<Component> COMPONENT_CODEC = fromJsonBased(
                 Component.Serializer::fromJson,
@@ -394,7 +394,7 @@ public class TardisNavLocation {
                 instance -> instance.group(
                         BlockPos.CODEC.optionalFieldOf("visual_pos").forGetter(SublevelData::visualPos),
                         Direction.CODEC.optionalFieldOf("visual_direction").forGetter(SublevelData::visualDirection),
-                        COMPONENT_CODEC.optionalFieldOf("metadata").forGetter(SublevelData::metadata)
+                        COMPONENT_CODEC.optionalFieldOf("description").forGetter(SublevelData::description)
                 ).apply(instance, SublevelData::new)
         );
 
@@ -403,18 +403,19 @@ public class TardisNavLocation {
             update(location);
         }
 
-        private SublevelData(Optional<BlockPos> pos, Optional<Direction> direction, Optional<Component> metadata) {
+        private SublevelData(Optional<BlockPos> pos, Optional<Direction> direction, Optional<Component> description) {
             this.visualPos = pos;
             this.visualDirection = direction;
-            this.metadata = metadata;
+            this.description = description;
         }
 
         public void update(TardisNavLocation location) {
             location.sublevelReference.ifPresent(ref -> {
                 location.forMinecraftServer(server -> {
-                    visualPos = ref.tryLoad(server).map(pos -> pos.sublevel().toMainLevelPos(BlockPos.containing(pos.pos())));
-                    visualDirection = ref.tryLoad(server).map(pos -> pos.sublevel().toMainLevelDirection(location.getDirection()));
-                    metadata = ref.metadata();
+                    var loaded = ref.tryLoad(server);
+                    visualPos = loaded.map(pos -> pos.sublevel().toMainLevelPos(BlockPos.containing(pos.pos())));
+                    visualDirection = loaded.map(pos -> pos.sublevel().toMainLevelDirection(location.getDirection()));
+                    description = loaded.flatMap(pos -> pos.sublevel().description());
                 });
             });
         }
@@ -427,8 +428,8 @@ public class TardisNavLocation {
             return visualDirection;
         }
 
-        public Optional<Component> metadata() {
-            return metadata;
+        public Optional<Component> description() {
+            return description;
         }
 
     }

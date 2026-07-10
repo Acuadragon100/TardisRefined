@@ -30,16 +30,11 @@ public class SublevelPositionRegistry {
 			return Optional.empty();
 		}
 
-		@Override
-		public Optional<Component> metadata() {
-			return Optional.empty();
-		}
-
-		@Override
-		public MapCodec<? extends SublevelAccessor.LoadablePositionReference> codec() {
-			return CODEC;
-		}
-	}
+        @Override
+        public MapCodec<? extends SublevelAccessor.LoadablePositionReference> codec() {
+            return CODEC;
+        }
+    }
 
     static {
 	    DEFERRED.register("dummy", () -> Dummy.CODEC); // Needed because game crashes when registry is empty.

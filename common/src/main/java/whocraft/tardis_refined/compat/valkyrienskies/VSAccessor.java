@@ -4,6 +4,7 @@ import com.google.common.collect.Iterables;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Position;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -20,6 +21,8 @@ import org.valkyrienskies.mod.common.VSGameUtilsKt;
 import org.valkyrienskies.mod.common.util.VectorConversionsMCKt;
 import whocraft.tardis_refined.compat.SublevelAccessor;
 
+import java.util.List;
+import java.util.Optional;
 import java.util.stream.Stream;
 
 public class VSAccessor implements SublevelAccessor {
@@ -71,6 +74,17 @@ public class VSAccessor implements SublevelAccessor {
         public boolean isHorizontalEnough() {
             var angles = ship.getTransform().getShipToWorldRotation().getEulerAnglesZYX(new Vector3d());
             return Math.abs(angles.x) < Math.PI / 2 || Math.abs(angles.z) < Math.PI / 2;
+        }
+
+        @Override
+        public Optional<Component> description() {
+            return Optional.of(
+                    Component.literal(
+                            "[Valkyrien Skies] " + Optional.ofNullable(ship.getSlug()).orElse(
+                                    ship.getId() + ""
+                            )
+                    )
+            );
         }
 
     }

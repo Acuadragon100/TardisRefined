@@ -231,7 +231,7 @@ public class MiscHelper {
 
     public static Component getDimensionNameWithSublevel(TardisNavLocation location, Component divider) {
         var name = getTranslatableDimensionName(location.getDimensionKey());
-        return location.getSublevelMeta().map(
+        return location.getSublevelDescription().map(
 				data -> (Component) name.copy().append(divider).append(data)
         ).orElse(name);
     }
