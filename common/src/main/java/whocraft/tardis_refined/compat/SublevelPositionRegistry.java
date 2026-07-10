@@ -2,10 +2,14 @@ package whocraft.tardis_refined.compat;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Registry;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
 import whocraft.tardis_refined.TardisRefined;
 import whocraft.tardis_refined.registry.DeferredRegistry;
+
+import java.util.Optional;
 
 public class SublevelPositionRegistry {
     
@@ -15,7 +19,30 @@ public class SublevelPositionRegistry {
 
     public static final Registry<MapCodec<? extends SublevelAccessor.LoadablePositionReference>> REGISTRY = DEFERRED.getRegistry();
 
+	private static class Dummy implements SublevelAccessor.LoadablePositionReference {
+
+		private static final MapCodec<Dummy> CODEC = MapCodec.unit(new Dummy());
+
+		private Dummy() {}
+
+		@Override
+		public Optional<SublevelAccessor.PositionReference> tryLoad(MinecraftServer server) {
+			return Optional.empty();
+		}
+
+		@Override
+		public Optional<Component> metadata() {
+			return Optional.empty();
+		}
+
+		@Override
+		public MapCodec<? extends SublevelAccessor.LoadablePositionReference> codec() {
+			return CODEC;
+		}
+	}
+
     static {
+	    DEFERRED.register("dummy", () -> Dummy.CODEC); // Needed because game crashes when registry is empty.
         if (ModCompatChecker.valkyrienSkies()) {
             //DEFERRED.register("valkyrien_skies", () -> SableSublevelAccessor.LoadableSablePosition.CODEC);
         }
