@@ -61,13 +61,35 @@ public class VSAccessor implements SublevelAccessor {
 
         @Override
         public Vector3d toMainLevelAccurateDirection(Direction direction) {
-            return SublevelAccessor.directionToVector(direction);
+            return SublevelAccessor.directionToVector(ship.getShipToWorld().transformDirection(directionToVector(direction)));
         }
 
         @Override
         public Stream<BlockPos> toSublevelPositions(AABB worldAABB) {
             var shypAABB = toSublevelAABB(worldAABB);
             return BlockPos.betweenClosedStream(shypAABB);
+        }
+
+        @Override
+        public AABB toMainLevelAABB(AABB aabb) {
+            Vector3d min = new Vector3d();
+            Vector3d max = new Vector3d();
+            ship.getShipToWorld().transformAab(
+                    aabb.minX, aabb.minY, aabb.minZ, aabb.maxX, aabb.maxY, aabb.maxZ,
+                    min, max
+            );
+            return new AABB(min.x, min.y, min.z, max.x, max.y, max.z);
+            return aabb;
+        }
+
+        @Override
+        public Quaternionf toMainLevelRotation(Quaternionf rotation) {
+            return new Quaternionf().setFromNormalized(ship.getShipToWorld()).mul(rotation);
+        }
+
+        @Override
+        public Vec3 toMainLevelRotation(Vec3 direction) {
+            return vectorToVector(ship.getShipToWorld().transformDirection(vectorToVector(direction)))
         }
 
         @Override
@@ -140,71 +162,7 @@ public class VSAccessor implements SublevelAccessor {
     }
 
     @Override
-    public AABB toMainLevelAABB(Level level, BlockPos pos, AABB aabb) {
-        Ship ship = VSGameUtilsKt.getShipManagingPos(level, pos);
-        if (ship != null) {
-            Vector3d min = new Vector3d();
-            Vector3d max = new Vector3d();
-            ship.getShipToWorld().transformAab(
-                    aabb.minX, aabb.minY, aabb.minZ, aabb.maxX, aabb.maxY, aabb.maxZ,
-                    min, max
-            );
-            return new AABB(min.x, min.y, min.z, max.x, max.y, max.z);
-        } else {
-            return aabb;
-        }
-    }
-
-    @Override
-    public Quaternionf toMainLevelRotation(Level level, BlockPos position, Quaternionf rotation) {
-        Ship ship = VSGameUtilsKt.getShipManagingPos(level, position);
-        if (ship != null) {
-            return new Quaternionf().setFromNormalized(ship.getShipToWorld()).mul(rotation);
-        } else {
-            return rotation;
-        }
-    }
-
-    @Override
-    public Vector3d toMainLevelRotation(Level level, BlockPos position, Direction direction) {
-        Ship ship = VSGameUtilsKt.getShipManagingPos(level, position);
-        if (ship != null) {
-            return ship.getShipToWorld().transformDirection(SublevelAccessor.directionToVector(direction));
-        } else {
-            return SublevelAccessor.directionToVector(direction);
-        }
-    }
-
-    @Override
-    public Vec3 toMainLevelRotation(Level level, BlockPos position, Vec3 direction) {
-        Ship ship = VSGameUtilsKt.getShipManagingPos(level, position);
-        if (ship != null) {
-            return SublevelAccessor.vectorToVector(ship.getShipToWorld().transformDirection(SublevelAccessor.vectorToVector(direction)));
-        } else {
-            return direction;
-        }
-    }
-
-    @Override
-    public BlockPos toMainLevelPosition(Level level, BlockPos blockPos) {
-        Vector3d pos = SublevelAccessor.blockPosToVector(blockPos);
-        Vector3d worldPos = VSGameUtilsKt.getWorldCoordinates(level, blockPos, pos);
-        return SublevelAccessor.vectorToBlockPos(worldPos);
-    }
-
-    @Override
-    public Vec3 toMainLevelPosition(Level level, BlockPos blockPos, Vec3 vector) {
-        Vector3d pos = VectorConversionsMCKt.toJOML(vector);
-        Vector3d worldPos = VSGameUtilsKt.getWorldCoordinates(level, blockPos, pos);
-        return VectorConversionsMCKt.toMinecraft(worldPos);
-    }
-
-    @Override
-    public Vec2 toMainLevelRotation(Level level, BlockPos blockPos, Vec2 rotation) {
-        var ship = VSGameUtilsKt.getShipManagingPos(level, blockPos);
-        if (ship != null) {
-            return SublevelAccessor.vectorToRotation(ship.getShipToWorld().transformDirection(SublevelAccessor.rotationToVector(rotation)));
-        }
-        return rotation;
+    public Optional<Sublevel> getContainingSublevelIfLoaded(Level level, Position position) {
+        return Optional.empty();
     }
 }
