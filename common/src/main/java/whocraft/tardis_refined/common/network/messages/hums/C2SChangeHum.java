@@ -53,7 +53,7 @@ public record C2SChangeHum(ResourceKey<Level> resourceKey, HumEntry humEntry) im
                 TardisInteriorManager tardisInteriorManager = operator.getInteriorManager();
                 TardisClientData tardisClientData = operator.tardisClientData();
                 tardisInteriorManager.setHumEntry(humEntry);
-                tardisClientData.setHumEntry(humEntry);
+                tardisClientData.setHumEntry(Optional.of(humEntry));
                 tardisClientData.sync();
             });
         });

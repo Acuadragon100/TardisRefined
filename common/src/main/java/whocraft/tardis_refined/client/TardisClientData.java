@@ -18,6 +18,7 @@ import whocraft.tardis_refined.patterns.ShellPatterns;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class TardisClientData {
     private static final List<TardisClientData> DATA = new ArrayList<>();
@@ -51,7 +52,8 @@ public class TardisClientData {
     private ResourceLocation shellTheme = ShellTheme.HALF_BAKED.getId();
     private ResourceLocation vortex = VortexRegistry.FLOW.getId();
     private ResourceLocation shellPattern = ShellPatterns.DEFAULT.id();
-    private HumEntry humEntry = TardisHums.getDefaultHum();
+    @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
+    private Optional<HumEntry> humEntry = Optional.empty();
     public TardisClientData(ResourceKey<Level> resourceKey) {
         this.levelKey = resourceKey;
     }
@@ -116,11 +118,11 @@ public class TardisClientData {
         this.shellTheme = shellTheme;
     }
 
-    public HumEntry getHumEntry() {
+    public Optional<HumEntry> getHumEntry() {
         return humEntry;
     }
 
-    public void setHumEntry(HumEntry humEntry) {
+    public void setHumEntry(@SuppressWarnings("OptionalUsedAsFieldOrParameterType") Optional<HumEntry> humEntry) {
         this.humEntry = humEntry;
     }
 
@@ -219,7 +221,7 @@ public class TardisClientData {
         compoundTag.putString("vortex", vortex.toString());
         compoundTag.putString("shellPattern", shellPattern.toString());
 
-        compoundTag.putString(NbtConstants.TARDIS_CURRENT_HUM, humEntry.getIdentifier().toString());
+        humEntry.ifPresent(hum -> compoundTag.putString(NbtConstants.TARDIS_CURRENT_HUM, hum.getIdentifier().toString()));
 
         compoundTag.putDouble(NbtConstants.FUEL, fuel);
         compoundTag.putDouble(NbtConstants.MAXIMUM_FUEL, maximumFuel);
@@ -248,7 +250,13 @@ public class TardisClientData {
         shellPattern = ResourceLocation.parse(compoundTag.getString("shellPattern"));
         vortex = ResourceLocation.parse(compoundTag.getString("vortex"));
 
-        setHumEntry(TardisHums.getHumById(ResourceLocation.parse(compoundTag.getString(NbtConstants.TARDIS_CURRENT_HUM))));
+        if (compoundTag.contains(NbtConstants.TARDIS_CURRENT_HUM)) {
+            setHumEntry(
+                    Optional.of(TardisHums.getHumById(ResourceLocation.parse(compoundTag.getString(NbtConstants.TARDIS_CURRENT_HUM))))
+            );
+        } else {
+            setHumEntry(Optional.empty());
+        }
 
         fuel = compoundTag.getDouble(NbtConstants.FUEL);
         maximumFuel = compoundTag.getDouble(NbtConstants.MAXIMUM_FUEL);
