@@ -4,7 +4,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -60,27 +59,27 @@ public class AstralManipulatorBlock extends Block implements EntityBlock {
     @Override
     public ItemInteractionResult useItemOn(ItemStack itemStack, BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
         if (!(level instanceof ServerLevel serverLevel) || interactionHand != InteractionHand.MAIN_HAND) {
-            return super.useItemOn(itemStack, blockState, level, blockPos, player, interactionHand, blockHitResult);
+            return ItemInteractionResult.sidedSuccess(true);
         }
 
         if (!(level.getBlockEntity(blockPos) instanceof AstralManipulatorBlockEntity astralManipulatorBlockEntity)) {
             return super.useItemOn(itemStack, blockState, level, blockPos, player, interactionHand, blockHitResult);
         }
 
-        if (itemStack.isEmpty()) {
-            if(player instanceof ServerPlayer serverPlayer) {
-                NetworkManager.get().sendToPlayer(serverPlayer, S2COpenCraftingScreen.INSTANCE);
-            }
-            astralManipulatorBlockEntity.clearDisplay();
+        if (itemStack.getItem() instanceof ScrewdriverItem) {
+            astralManipulatorBlockEntity.onRightClick(itemStack, player);
             return ItemInteractionResult.sidedSuccess(false);
         }
 
-        if (itemStack.getItem() instanceof ScrewdriverItem) {
-            astralManipulatorBlockEntity.onRightClick(itemStack, player);
+        if (CorridorGenerator.onAttemptToUse(serverLevel, itemStack, blockPos, player)) {
+            return ItemInteractionResult.sidedSuccess(false);
         }
 
-        CorridorGenerator.onAttemptToUse(serverLevel, itemStack, blockPos, player);
-        return ItemInteractionResult.sidedSuccess(true);
+        if(player instanceof ServerPlayer serverPlayer) {
+	        NetworkManager.get().sendToPlayer(serverPlayer, S2COpenCraftingScreen.INSTANCE);
+        }
+        astralManipulatorBlockEntity.clearDisplay();
+        return ItemInteractionResult.sidedSuccess(false);
     }
 
 

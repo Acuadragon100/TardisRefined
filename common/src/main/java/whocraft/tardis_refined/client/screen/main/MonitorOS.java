@@ -8,8 +8,8 @@ import com.mojang.blaze3d.vertex.VertexSorting;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.ObjectSelectionList;
-import net.minecraft.client.gui.components.SpriteIconButton;
+import net.minecraft.client.gui.components.*;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
@@ -61,8 +61,8 @@ public class MonitorOS extends Screen {
 
     private MonitorOS ANIMATED_FROM;
 
-    public static final ResourceLocation BUTTON_LOCATION =  ResourceLocation.fromNamespaceAndPath(TardisRefined.MODID, "save");
-    public static final ResourceLocation BCK_LOCATION =  ResourceLocation.fromNamespaceAndPath(TardisRefined.MODID, "back");
+    public static final WidgetSprites BUTTON_LOCATION = CommonTRWidgets.hoverable(ResourceLocation.fromNamespaceAndPath(TardisRefined.MODID, "save"));
+    public static final WidgetSprites BCK_LOCATION = CommonTRWidgets.hoverable(ResourceLocation.fromNamespaceAndPath(TardisRefined.MODID, "back"));
     public int shakeX, shakeY, age, transitionStartTime = -1;
     public float shakeAlpha;
     private MonitorOSRun onSubmit;
@@ -82,6 +82,27 @@ public class MonitorOS extends Screen {
 
     @Override
     public void renderBackground(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+    }
+
+    protected boolean inventoryButtonGoesBack() {
+        return !(getFocused() instanceof MultiLineEditBox) && !(getFocused() instanceof EditBox);
+    }
+
+    protected void back() {
+        if (PREVIOUS != null) {
+            switchScreenToLeft(PREVIOUS, null);
+        } else {
+            onClose();
+        }
+    }
+
+    @Override
+    public boolean keyPressed(int key, int scan, int mod) {
+        if (minecraft.options.keyInventory.matches(key, scan) && inventoryButtonGoesBack()) {
+            back();
+            return true;
+        }
+        return super.keyPressed(key, scan, mod);
     }
 
     public ResourceLocation getPatternForRender(){
@@ -311,14 +332,14 @@ public class MonitorOS extends Screen {
 
     public void addSubmitButton(int x, int y) {
         if (onSubmit != null) {
-            SpriteIconButton spriteiconbutton = this.addRenderableWidget(CommonTRWidgets.imageButton(20, Component.translatable("Submit"), (arg) -> this.onSubmit.onPress(), true, BUTTON_LOCATION));
+            Button spriteiconbutton = this.addRenderableWidget(CommonTRWidgets.imageButton(20, Component.translatable(ModMessages.SUBMIT), (arg) -> this.onSubmit.onPress(), BUTTON_LOCATION));
             spriteiconbutton.setPosition(x, y);
         }
     }
 
     public void addCancelButton(int x, int y) {
         if (onCancel != null) {
-            SpriteIconButton spriteiconbutton = this.addRenderableWidget(CommonTRWidgets.imageButton(20, Component.translatable("Cancel"), (arg) -> this.onCancel.onPress(), true, BCK_LOCATION));
+            Button spriteiconbutton = this.addRenderableWidget(CommonTRWidgets.imageButton(20, Component.translatable("gui.cancel"), (arg) -> this.onCancel.onPress(), BCK_LOCATION));
             spriteiconbutton.setPosition(x, y);
         }
     }

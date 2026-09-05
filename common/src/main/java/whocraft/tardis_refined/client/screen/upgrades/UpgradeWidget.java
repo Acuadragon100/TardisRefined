@@ -163,51 +163,51 @@ public class UpgradeWidget {
         return this.width;
     }
 
-    public void drawHover(GuiGraphics guiGraphics, int i, int j, float f, int k, int l) {
-        boolean bl = k + i + this.x + this.width + 26 >= this.tab.getScreen().width;
+    public void drawHover(GuiGraphics guiGraphics, int x, int y, float fade, int width, int height) {
+        boolean bl = width + x + this.x + this.width + 26 >= this.tab.getScreen().width;
         Component component = null;
-        int m = component == null ? 0 : this.minecraft.font.width(component);
-        int var10000 = 113 - j - this.y - 26;
+        int i = component == null ? 0 : this.minecraft.font.width(component);
+        int var10000 = 113 - y - this.y - 26;
         int var10002 = this.description.size();
         Objects.requireNonNull(this.minecraft.font);
         boolean bl2 = var10000 <= 6 + var10002 * 9;
-        float g = this.upgradeHandler.isUpgradeUnlocked(upgradeEntry) ? 1 : 0;
-        int n = Mth.floor(g * (float) this.width);
+        float f = this.upgradeHandler.isUpgradeUnlocked(upgradeEntry) ? 1 : 0;
+        int j = Mth.floor(f * (float) this.width);
 
-        int o = this.width - n;
+        int k = this.width - j;
         RenderSystem.enableBlend();
-        int p = j + this.y;
-        int q;
+        int l = y + this.y;
+        int m;
         if (bl) {
-            q = i + this.x - this.width + 26 + 6;
+            m = x + this.x - this.width + 26 + 6;
         } else {
-            q = i + this.x;
+            m = x + this.x;
         }
 
         int var10001 = this.description.size();
         Objects.requireNonNull(this.minecraft.font);
-        int r = 32 + var10001 * 9;
+        int n = 32 + var10001 * (minecraft.font.lineHeight + 1) + (minecraft.font.lineHeight + 5);
 
         if (!this.description.isEmpty()) {
             if (bl2) {
-                guiGraphics.blitSprite(TITLE_BOX_SPRITE, q, p + 26 - r, this.width, r);
+                guiGraphics.blitSprite(TITLE_BOX_SPRITE, m, l + 26 - n, this.width, n);
             } else {
-                guiGraphics.blitSprite(TITLE_BOX_SPRITE, q, p, this.width, r);
+                guiGraphics.blitSprite(TITLE_BOX_SPRITE, m, l, this.width, n);
             }
         }
 
-        guiGraphics.blitSprite(UpgradesScreen.getBox(upgradeEntry.isUnlocked(upgradeHandler)), 200, 26, 0, 0, q, p, n, 26);
-        guiGraphics.blitSprite(UpgradesScreen.getBox(upgradeEntry.isUnlocked(upgradeHandler)), 200, 26, 200 - o, 0, q + n, p, o, 26);
-        guiGraphics.blitSprite(UpgradesScreen.getFrame(upgradeEntry.getUpgradeType(), upgradeEntry.isUnlocked(upgradeHandler)), i + this.x + 3, j + this.y, 26, 26);
+        guiGraphics.blitSprite(UpgradesScreen.getBox(upgradeEntry.isUnlocked(upgradeHandler)), 200, 26, 0, 0, m, l, j, 26);
+        guiGraphics.blitSprite(UpgradesScreen.getBox(upgradeEntry.isUnlocked(upgradeHandler)), 200, 26, 200 - k, 0, m + j, l, k, 26);
+        guiGraphics.blitSprite(UpgradesScreen.getFrame(upgradeEntry.getUpgradeType(), upgradeEntry.isUnlocked(upgradeHandler)), x + this.x + 3, y + this.y, 26, 26);
         if (bl) {
-            guiGraphics.drawString(this.minecraft.font, this.title, q + 5, j + this.y + 9, -1);
+            guiGraphics.drawString(this.minecraft.font, this.title, m + 5, y + this.y + 9, -1);
             if (component != null) {
-                guiGraphics.drawString(this.minecraft.font, component, i + this.x - m, j + this.y + 9, -1);
+                guiGraphics.drawString(this.minecraft.font, component, x + this.x - i, y + this.y + 9, -1);
             }
         } else {
-            guiGraphics.drawString(this.minecraft.font, this.title, i + this.x + 32, j + this.y + 9, -1);
+            guiGraphics.drawString(this.minecraft.font, this.title, x + this.x + 32, y + this.y + 9, -1);
             if (component != null) {
-                guiGraphics.drawString(this.minecraft.font, component, i + this.x + this.width - m - 5, j + this.y + 9, -1);
+                guiGraphics.drawString(this.minecraft.font, component, x + this.x + this.width - i - 5, y + this.y + 9, -1);
             }
         }
 
@@ -220,20 +220,20 @@ public class UpgradeWidget {
             for (s = 0; s < this.description.size(); ++s) {
                 var21 = this.minecraft.font;
                 var22 = this.description.get(s);
-                var10003 = q + 5;
-                var10004 = p + 26 - r + 7;
+                var10003 = m + 5;
+                var10004 = l + 26 - n + 7;
                 Objects.requireNonNull(this.minecraft.font);
                 guiGraphics.drawString(var21, var22, var10003, var10004 + s * 9, -5592406, false);
             }
             ResourceLocation key = TRUpgrades.UPGRADE_REGISTRY.getKey(upgradeEntry);
             String owner = Platform.getModName(key.getNamespace());
-            guiGraphics.drawString(this.minecraft.font, ChatFormatting.BLUE + owner, m + 5, l + 26 + 9, -1);
+            guiGraphics.drawString(this.minecraft.font, ChatFormatting.BLUE + owner, m + 5, l + 26 - n + 7 + this.description.size() * 9 + 5, -1);
         } else {
             for (s = 0; s < this.description.size(); ++s) {
                 var21 = this.minecraft.font;
                 var22 = this.description.get(s);
-                var10003 = q + 5;
-                var10004 = j + this.y + 9 + 17;
+                var10003 = m + 5;
+                var10004 = y + this.y + 9 + 17;
                 Objects.requireNonNull(this.minecraft.font);
                 guiGraphics.drawString(var21, var22, var10003, var10004 + s * 9, -5592406, false);
             }
@@ -242,7 +242,7 @@ public class UpgradeWidget {
             guiGraphics.drawString(this.minecraft.font, ChatFormatting.BLUE +owner, m + 5, y + this.y + 9 + 17 + this.description.size() * 9 + 5, -1);
         }
 
-        this.drawDisplayIcon(this.minecraft, guiGraphics, i + this.x + 8, j + this.y + 5);
+        this.drawDisplayIcon(this.minecraft, guiGraphics, x + this.x + 8, y + this.y + 5);
     }
 
 
