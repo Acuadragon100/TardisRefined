@@ -7,6 +7,7 @@ import whocraft.tardis_refined.common.capability.tardis.TardisLevelOperator;
 import whocraft.tardis_refined.common.entity.ControlEntity;
 import whocraft.tardis_refined.common.tardis.TardisNavLocation;
 import whocraft.tardis_refined.common.tardis.themes.ConsoleTheme;
+import whocraft.tardis_refined.common.util.MiscHelper;
 import whocraft.tardis_refined.common.util.PlayerUtil;
 import whocraft.tardis_refined.constants.ModMessages;
 
@@ -20,7 +21,7 @@ public class ReadoutControl extends whocraft.tardis_refined.common.tardis.contro
     }
 
     private static Component getMessage(String key, TardisNavLocation location) {
-        var message = Component.translatable(key).append(" - X: " + location.getRealPosition().getX() + " Y: " + location.getRealPosition().getY() + " Z: " + location.getRealPosition().getZ() + " F: " + location.getDirection().getName() + " D: " + location.getDimensionKey().location().getPath());
+        var message = Component.translatable(key).append(" - X: " + location.getRealPosition().getX() + " Y: " + location.getRealPosition().getY() + " Z: " + location.getRealPosition().getZ() + " F: " + location.getDirection().getName() + " D: ").append(MiscHelper.getTranslatableDimensionName(location.getDimensionKey()));
         location.getSublevelDescription().ifPresent(meta -> message.append(", ").append(meta));
         return message;
     }

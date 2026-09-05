@@ -61,7 +61,7 @@ public class DimensionSamplerItem extends Item {
             if (!stack.has(TRItemData.POTENTIAL_DIM.get()) && DimensionUtil.isAllowedDimension(level.dimension())) {
                 forceColor(stack, serverLevel.getBlockTint(useOnContext.getClickedPos(), (biome, d, e) -> biome.getFogColor()));
                 savePotentialDim(stack, serverLevel.dimension());
-                PlayerUtil.sendMessage(player, Component.translatable(ModMessages.DIM_POTENTIAL, MiscHelper.getCleanDimensionName(ResourceKey.create(DIMENSION, stack.get(TRItemData.SAVED_DIM.get())))), true);
+                PlayerUtil.sendMessage(player, Component.translatable(ModMessages.DIM_POTENTIAL, MiscHelper.getTranslatableDimensionName(ResourceKey.create(DIMENSION, stack.get(TRItemData.SAVED_DIM.get())))), true);
             } else {
                 PlayerUtil.sendMessage(player, !DimensionUtil.isAllowedDimension(level.dimension()) ? ModMessages.DIM_NOT_ALLOWED : ModMessages.DIM_ALREADY_SAVED, true);
             }
@@ -103,7 +103,7 @@ public class DimensionSamplerItem extends Item {
             double progress = (double) timer / TIMER_MAX * 100;
             list.add(Component.translatable(ModMessages.TOOLTIP_DIM_PROGRESS, Math.round(progress) + "%"));
         } else if (itemStack.has(TRItemData.SAVED_DIM.get())) {
-            list.add(Component.translatable(ModMessages.TOOLTIP_DIM_SAVED, MiscHelper.getCleanDimensionName(ResourceKey.create(DIMENSION, itemStack.get(TRItemData.SAVED_DIM.get())))));
+            list.add(Component.translatable(ModMessages.TOOLTIP_DIM_SAVED, MiscHelper.getTranslatableDimensionName(ResourceKey.create(DIMENSION, itemStack.get(TRItemData.SAVED_DIM.get())))));
         } else {
             list.add(Component.translatable(ModMessages.TOOLTIP_NO_DIM_SAVED));
         }
@@ -113,14 +113,18 @@ public class DimensionSamplerItem extends Item {
         return stack.has(TRItemData.POTENTIAL_DIM.get()) || stack.has(TRItemData.SAVED_DIM.get()) ;
     }
 
+    public String getDimensionDescriptionId() {
+        return this.getDescriptionId() + ".with_dimension";
+    }
+
     @Override
     public Component getName(ItemStack itemStack) {
         // Check if either of the dimension tags is present
         DataComponentType<ResourceLocation> dimensionTag = itemStack.has(TRItemData.POTENTIAL_DIM.get()) ? TRItemData.POTENTIAL_DIM.get() : (itemStack.has(TRItemData.SAVED_DIM.get()) ? TRItemData.SAVED_DIM.get() : null);
 
         if (dimensionTag != null) {
-            String dimension = MiscHelper.getCleanDimensionName(ResourceKey.create(DIMENSION, itemStack.get(dimensionTag)));
-            return Component.literal(dimension + " Sample");
+	        Component dimension = MiscHelper.getTranslatableDimensionName(ResourceKey.create(DIMENSION, itemStack.get(dimensionTag)));
+	        return Component.translatable(getDimensionDescriptionId(), dimension);
         }
 
         return super.getName(itemStack);

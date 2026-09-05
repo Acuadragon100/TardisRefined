@@ -192,6 +192,14 @@ public class MiscHelper {
         return (state.getBlock() instanceof GlobalConsoleBlock && TRDimensionTypes.isTARDISDimension(world)) || state.getBlock() instanceof ShellBaseBlock || state.getBlock() instanceof EyeBlock;
     }
 
+    public static Component getTranslatableDimensionName(ResourceKey<Level> dimensionKey) {
+        return Component.translatableWithFallback(dimensionKey.location().toLanguageKey("dimension"), getCleanDimensionName(dimensionKey));
+    }
+
+    /**
+     * Please use {@link MiscHelper#getTranslatableDimensionName(ResourceKey)} instead.
+     */
+    @Deprecated
     public static String getCleanDimensionName(ResourceKey<Level> dimensionKey) {
         return getCleanName(dimensionKey.location().getPath());
     }
@@ -210,9 +218,8 @@ public class MiscHelper {
     }
 
     public static Component getDimensionNameWithSublevel(TardisNavLocation location, Component divider) {
-        var name = Component.literal(getCleanDimensionName(location.getDimensionKey()));
-        location.getSublevelDescription().ifPresent(data -> name.append(divider).append(data));
-        return name;
+        var name = getTranslatableDimensionName(location.getDimensionKey());
+        return location.getSublevelDescription().map(data -> (Component) name.copy().append(divider).append(data)).orElse(name);
     }
 
     public static DamageSource getDamageSource(ServerLevel level, ResourceKey<DamageType> damageTypeResourceKey) {

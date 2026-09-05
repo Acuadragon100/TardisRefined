@@ -81,7 +81,7 @@ public class DimensionalControl extends Control {
 
             pilotManager.setTargetDimension(dimensions.get(nextIndex));
 
-            PlayerUtil.sendMessage(player, Component.translatable(ModMessages.CONTROL_DIMENSION_SELECTED, MiscHelper.getCleanDimensionName(pilotManager.getTargetLocation().getDimensionKey())), true);
+            PlayerUtil.sendMessage(player, Component.translatable(ModMessages.CONTROL_DIMENSION_SELECTED, MiscHelper.getTranslatableDimensionName(pilotManager.getTargetLocation().getDimensionKey())), true);
 
             if (pilotManager.isInFlight()) {
                 operator.getPilotingManager().recalculateFlightDistance();

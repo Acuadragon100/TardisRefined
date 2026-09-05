@@ -30,12 +30,12 @@ public class TRItemRegistry {
     public static final RegistryHolder<Item, ?> ZEITON_NUGGET = register("zeiton_nugget", () -> new Item(new Item.Properties()), true);
     public static final RegistryHolder<Item, ?> GLASSES = register("glasses", () -> new GlassesItem(new Item.Properties()), true);
     public static final RegistryHolder<Item, ?> MALLET = register("mallet", () -> new MalletItem(new Item.Properties().stacksTo(1).durability(50)), true);
-    public static final RegistryHolder<Item, ?> TEST_TUBE = register("test_tube", () -> new DimensionSamplerItem(new Item.Properties().stacksTo(1)), true);
+    public static final RegistryHolder<Item, DimensionSamplerItem> TEST_TUBE = register("test_tube", () -> new DimensionSamplerItem(new Item.Properties().stacksTo(1)), true);
 
     public static final RegistryHolder<Item, ?> TARDIS = register("tardis", () -> new TardisItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)), true);
 
-    private static <T extends Item> RegistryHolder<Item, ?> register(String id, Supplier<T> itemSupplier, boolean addToTab) {
-        RegistryHolder<Item, ?> item = ITEMS.register(id, itemSupplier);
+    private static <T extends Item> RegistryHolder<Item, T> register(String id, Supplier<T> itemSupplier, boolean addToTab) {
+        RegistryHolder<Item, T> item = ITEMS.register(id, itemSupplier);
         if (addToTab) {
             TAB_ITEMS.add(item);
         }
