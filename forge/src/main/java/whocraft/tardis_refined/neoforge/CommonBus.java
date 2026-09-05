@@ -4,11 +4,13 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.TickEvent;
+import net.neoforged.neoforge.event.entity.item.ItemTossEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDestroyBlockEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
@@ -112,6 +114,14 @@ public class CommonBus {
         if (event.getEntity() instanceof ServerPlayer serverPlayer) {
             if (serverPlayer != null)
                 TardisHelper.handlePlayerJoinWorldEvents(serverPlayer);
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void fixItemEntitySpawnFromShellView(ItemTossEvent event) {
+        if (event.getEntity().level() != event.getPlayer().level()) {
+            event.getEntity().level().addFreshEntity(event.getEntity());
+            event.setCanceled(true);
         }
     }
 
