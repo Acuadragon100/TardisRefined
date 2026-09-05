@@ -2,8 +2,9 @@ package whocraft.tardis_refined.client.screen.screens;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.SpriteIconButton;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.NotNull;
@@ -18,9 +19,7 @@ import whocraft.tardis_refined.common.network.messages.waypoints.C2SOpenCoordina
 import whocraft.tardis_refined.common.network.messages.waypoints.C2SOpenEditCoordinatesDisplayMessage;
 import whocraft.tardis_refined.common.network.messages.waypoints.C2SRemoveWaypointEntry;
 import whocraft.tardis_refined.common.network.messages.waypoints.C2STravelToWaypoint;
-import whocraft.tardis_refined.common.tardis.TardisDesktops;
 import whocraft.tardis_refined.common.tardis.TardisWaypoint;
-import whocraft.tardis_refined.common.tardis.themes.DesktopTheme;
 import whocraft.tardis_refined.constants.ModMessages;
 
 import java.awt.*;
@@ -30,13 +29,13 @@ import java.util.Comparator;
 
 public class WaypointListScreen extends MonitorOS {
 
-    public static final ResourceLocation TRASH_LOCATION = new ResourceLocation(TardisRefined.MODID, "trash");
-    public static final ResourceLocation OKAY_TEXTURE = new ResourceLocation(TardisRefined.MODID, "okay");
-    public static final ResourceLocation EDIT_TEXTURE = new ResourceLocation(TardisRefined.MODID, "edit");
+    public static final WidgetSprites TRASH_LOCATION = CommonTRWidgets.hoverable(new ResourceLocation(TardisRefined.MODID, "trash"));
+    public static final WidgetSprites OKAY_TEXTURE = CommonTRWidgets.hoverable(new ResourceLocation(TardisRefined.MODID, "okay"));
+    public static final WidgetSprites EDIT_TEXTURE = CommonTRWidgets.hoverable(new ResourceLocation(TardisRefined.MODID, "edit"));
     private final Component noWaypointsLabel = Component.translatable(ModMessages.UI_MONITOR_NO_WAYPOINTS);
-    private SpriteIconButton loadButton;
-    private SpriteIconButton editButton;
-    private SpriteIconButton trashButton;
+    private Button loadButton;
+    private Button editButton;
+    private Button trashButton;
     private final Collection<TardisWaypoint> WAYPOINTS;
     private TardisWaypoint waypoint = null;
 
@@ -52,12 +51,10 @@ public class WaypointListScreen extends MonitorOS {
         setEvents(() -> {
             if (waypoint != null)
                 new C2STravelToWaypoint(waypoint.getId()).send();
-        }, () -> {
-            this.switchScreenToLeft(PREVIOUS);
-        });
+        }, this::back);
 
 
-        SpriteIconButton newWaypointButton = this.addRenderableWidget(CommonTRWidgets.imageButton(20, Component.translatable("Submit"), (arg) -> new C2SOpenCoordinatesDisplayMessage(CoordInputType.WAYPOINT).send(), true, BUTTON_LOCATION));
+        Button newWaypointButton = this.addRenderableWidget(CommonTRWidgets.imageButton(20, Component.translatable(ModMessages.UI_MONITOR_WAYPOINT_CREATE), (arg) -> new C2SOpenCoordinatesDisplayMessage(CoordInputType.WAYPOINT).send(), BUTTON_LOCATION));
 
         newWaypointButton.setTooltip(Tooltip.create(Component.translatable(ModMessages.UI_MONITOR_WAYPOINT_CREATE)));
         newWaypointButton.setPosition(width / 2 + 85, (height) / 2 - 60);
@@ -65,30 +62,30 @@ public class WaypointListScreen extends MonitorOS {
         int vPos = (height - monitorHeight) / 2;
         addCancelButton(width / 2 - 105, height - vPos - 25);
 
-        this.loadButton = this.addRenderableWidget(CommonTRWidgets.imageButton(20, Component.translatable("Submit"), (arg) -> {
+        this.loadButton = this.addRenderableWidget(CommonTRWidgets.imageButton(20, Component.translatable(ModMessages.UI_MONITOR_WAYPOINT_LOAD), (arg) -> {
             if (waypoint != null) {
 
                 new C2STravelToWaypoint(waypoint.getId()).send();
                 Minecraft.getInstance().setScreen(null);
             }
-        }, true, OKAY_TEXTURE));
+        }, OKAY_TEXTURE));
         this.loadButton.setTooltip(Tooltip.create(Component.translatable(ModMessages.UI_MONITOR_WAYPOINT_LOAD)));
         this.loadButton.setPosition(width / 2 + 85, (height) / 2);
 
         this.loadButton.active = false;
 
 
-        this.editButton = this.addRenderableWidget(CommonTRWidgets.imageButton(20, Component.translatable("Edit"), (arg) -> {
+        this.editButton = this.addRenderableWidget(CommonTRWidgets.imageButton(20, Component.translatable(ModMessages.UI_MONITOR_WAYPOINT_EDIT), (arg) -> {
             if (waypoint != null) {
                 new C2SOpenEditCoordinatesDisplayMessage(waypoint.getId()).send();
             }
-        }, true, EDIT_TEXTURE));
+        }, EDIT_TEXTURE));
         this.editButton.setTooltip(Tooltip.create(Component.translatable(ModMessages.UI_MONITOR_WAYPOINT_EDIT)));
         this.editButton.setPosition(width / 2 + 85, (height) / 2 - 40);
 
         this.editButton.active = false;
 
-        this.trashButton = this.addRenderableWidget(CommonTRWidgets.imageButton(20, Component.translatable("Submit"), (arg) -> new C2SRemoveWaypointEntry(waypoint.getId()).send(), true, TRASH_LOCATION));
+        this.trashButton = this.addRenderableWidget(CommonTRWidgets.imageButton(20, Component.translatable(ModMessages.UI_MONITOR_WAYPOINT_DELETE), (arg) -> new C2SRemoveWaypointEntry(waypoint.getId()).send(), TRASH_LOCATION));
 
         this.trashButton.setPosition(width / 2 + 85, (height) / 2 - 20);
         this.trashButton.setTooltip(Tooltip.create(Component.translatable(ModMessages.UI_MONITOR_WAYPOINT_DELETE)));

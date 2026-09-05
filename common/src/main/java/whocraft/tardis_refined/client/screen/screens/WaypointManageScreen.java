@@ -2,8 +2,8 @@ package whocraft.tardis_refined.client.screen.screens;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.components.SpriteIconButton;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -31,7 +31,7 @@ public class WaypointManageScreen extends MonitorOS {
     protected EditBox waypointName;
     private TardisWaypoint preExistingWaypoint = null;
     private final TardisNavLocation tardisNavLocation;
-    private SpriteIconButton onSaveWaypoint;
+    private Button onSaveWaypoint;
 
     public WaypointManageScreen(List<ResourceKey<Level>> ignoredWorlds, CoordInputType coordInputType, TardisNavLocation tardisNavLocation) {
         super(Component.translatable(coordInputType == CoordInputType.WAYPOINT ? ModMessages.UI_MONITOR_UPLOAD_WAYPOINTS : ModMessages.UI_MONITOR_UPLOAD_COORDS), new ResourceLocation(TardisRefined.MODID, "textures/gui/monitor/backdrop.png"));
@@ -46,7 +46,7 @@ public class WaypointManageScreen extends MonitorOS {
     }
 
     public WaypointManageScreen(TardisWaypoint waypoint) {
-        super(Component.translatable("Edit waypoint"), new ResourceLocation(TardisRefined.MODID, "textures/gui/monitor/backdrop.png"));
+        super(Component.translatable(ModMessages.UI_MONITOR_WAYPOINT_EDIT), new ResourceLocation(TardisRefined.MODID, "textures/gui/monitor/backdrop.png"));
         this.preExistingWaypoint = waypoint;
         this.tardisNavLocation = waypoint.getLocation();
         this.coordInputType = CoordInputType.WAYPOINT;
@@ -84,7 +84,7 @@ public class WaypointManageScreen extends MonitorOS {
             }
 
 
-        }, false, BUTTON_LOCATION));
+        }, false, BUTTON_LOCATION.enabled()));
         onSaveWaypoint.setPosition(xPosition, yPosition);
         addWidget(onSaveWaypoint);
 
