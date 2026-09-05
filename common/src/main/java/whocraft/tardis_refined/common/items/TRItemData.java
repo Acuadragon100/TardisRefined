@@ -9,6 +9,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import whocraft.tardis_refined.TardisRefined;
+import whocraft.tardis_refined.common.blockentity.shell.GlobalShellBlockEntity;
+import whocraft.tardis_refined.common.blockentity.shell.ShellBaseBlockEntity;
 import whocraft.tardis_refined.registry.DeferredRegister;
 import whocraft.tardis_refined.registry.RegistryHolder;
 
@@ -33,5 +35,7 @@ public class TRItemData {
     // Key Item
     public static final RegistryHolder<DataComponentType<?>, DataComponentType<List<ResourceKey<Level>>>> KEYCHAIN = ITEMS.register("keychain", () -> DataComponentType.<List<ResourceKey<Level>>>builder().persistent(Level.RESOURCE_KEY_CODEC.listOf()).build());
 
+    // TARDIS Item
+	public static final RegistryHolder<DataComponentType<?>, DataComponentType<ShellBaseBlockEntity.SetupState>> SETUP_STATE = ITEMS.register(GlobalShellBlockEntity.SETUP_DATA, () -> DataComponentType.<ShellBaseBlockEntity.SetupState>builder().persistent(ShellBaseBlockEntity.SetupState.CODEC).build());
 
 }
