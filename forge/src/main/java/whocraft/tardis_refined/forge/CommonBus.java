@@ -39,7 +39,7 @@ public class CommonBus {
 
         if (event.phase == TickEvent.Phase.END) {
             TardisTeleportData.tick();
-	        SublevelAccessor.tick(event.getServer());
+	        SublevelAccessor.get().tick(event.getServer());
         }
 
     }
