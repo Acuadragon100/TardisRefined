@@ -19,11 +19,9 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Math;
 import org.joml.Quaternionf;
 import org.joml.Vector3d;
-import whocraft.tardis_refined.common.tardis.TardisNavLocation;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.function.Function;
 import java.util.stream.Stream;
 
 public interface SublevelAccessor {
@@ -245,5 +243,8 @@ public interface SublevelAccessor {
     static SublevelAccessor get() {
         return DUMMY;
     }
-    
+
+    static void tick(MinecraftServer server) {
+
+    }
 }
