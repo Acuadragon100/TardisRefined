@@ -42,6 +42,7 @@ public class TardisNavLocation {
     private BlockPos position;
     private Direction direction;
     private ServerLevel level;
+	private Runnable onEdit = () -> {};
     @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
     private Optional<SublevelAccessor.LoadablePositionReference> sublevelReference = Optional.empty();
     @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
@@ -139,6 +140,7 @@ public class TardisNavLocation {
     public void setLevel(ServerLevel level) {
         this.dimensionKey = level.dimension();
         this.level = level;
+        onEdit.run();
         forMinecraftServer(this::removeSublevelData);
     }
 
@@ -198,6 +200,7 @@ public class TardisNavLocation {
 
     public void setDimensionKey(ResourceKey<Level> dimensionKey) {
         this.dimensionKey = dimensionKey;
+        onEdit.run();
         updateLevel();
         forMinecraftServer(this::removeSublevelData);
     }
@@ -234,6 +237,7 @@ public class TardisNavLocation {
 
     public TardisNavLocation setPosition(BlockPos pos) {
         this.position = pos;
+        onEdit.run();
         forMinecraftServer(this::removeSublevelData);
         return this;
     }
@@ -261,6 +265,7 @@ public class TardisNavLocation {
 
     public TardisNavLocation setDirection(Direction dir) {
         this.direction = dir;
+        onEdit.run();
         return this;
     }
 
@@ -288,6 +293,7 @@ public class TardisNavLocation {
     public BlockPos setX(int x) {
         BlockPos blockPos = new BlockPos(x, position.getY(), position.getZ());
         position = blockPos;
+        onEdit.run();
         forMinecraftServer(this::removeSublevelData);
         return position;
     }
@@ -295,6 +301,7 @@ public class TardisNavLocation {
     public BlockPos setY(int y) {
         BlockPos blockPos = new BlockPos(position.getX(), y, position.getZ());
         position = blockPos;
+        onEdit.run();
         forMinecraftServer(this::removeSublevelData);
         return position;
     }
@@ -302,6 +309,7 @@ public class TardisNavLocation {
     public BlockPos setZ(int z) {
         BlockPos blockPos = new BlockPos(position.getX(), position.getY(), z);
         position = blockPos;
+        onEdit.run();
         forMinecraftServer(this::removeSublevelData);
         return position;
     }
@@ -312,6 +320,15 @@ public class TardisNavLocation {
         } else if (Platform.getServer() != null && Platform.getServer().isSameThread()) {
             action.accept(Platform.getServer());
         }
+    }
+
+    /**
+     * Sets a callback that will be called whenever this nav location has the position changed.
+     * @param onEdit A function taking the old pre-modified position as an argument.
+     */
+    public void setEditCallback(Consumer<TardisNavLocation> onEdit) {
+        var copy = this.copy();
+        this.onEdit = () -> onEdit.accept(copy);
     }
 
     public TardisNavLocation copy() {
