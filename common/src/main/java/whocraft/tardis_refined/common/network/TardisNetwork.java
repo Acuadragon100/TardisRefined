@@ -59,6 +59,7 @@ public class TardisNetwork {
         NETWORK.registerC2S(C2SEjectPlayer.TYPE, C2SEjectPlayer.STREAM_CODEC, (value, context) -> value.receive(value, context));
         NETWORK.registerC2S(C2SExitTardisView.TYPE, C2SExitTardisView.STREAM_CODEC, (value, context) -> value.receive(value, context));
         NETWORK.registerC2S(C2SBeginShellView.TYPE, C2SBeginShellView.STREAM_CODEC, (value, context) -> value.receive(value, context));
+	    NETWORK.registerC2S(C2SSetSystemSetting.TYPE, C2SSetSystemSetting.STREAM_CODEC, (value, context) -> value.receive(value, context));
 
     }
 

@@ -15,6 +15,7 @@ import whocraft.tardis_refined.common.network.messages.sync.S2CSyncDesktops;
 import whocraft.tardis_refined.common.network.messages.sync.S2CSyncHums;
 import whocraft.tardis_refined.common.network.messages.sync.S2CSyncShellPatterns;
 import whocraft.tardis_refined.common.tardis.TardisDesktops;
+import whocraft.tardis_refined.common.tardis.manager.SettingsHandler;
 import whocraft.tardis_refined.common.tardis.themes.ConsoleTheme;
 import whocraft.tardis_refined.common.tardis.themes.ShellTheme;
 import whocraft.tardis_refined.common.world.ChunkGenerators;
@@ -57,6 +58,7 @@ public class TardisRefined {
         TRUpgrades.UPGRADE_DEFERRED_REGISTRY.register();
         ConsoleTheme.CONSOLE_THEME_DEFERRED_REGISTRY.register();
         ShellTheme.SHELL_THEME_DEFERRED_REGISTRY.register();
+        SettingsHandler.SETTINGS_DEFERRED_REGISTRY.register();
         TRControlRegistry.CONTROL_DEFERRED_REGISTRY.register();
         TRArgumentTypeRegistry.COMMAND_ARGUMENT_TYPES.register();
 
