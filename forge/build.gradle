@@ -81,6 +81,7 @@ loom {
     runs {
         data {
             data()
+            property("tardis_refined.force_stop_datagen=true")
             programArgs "--all", "--mod", "${mod_id}"
             programArgs "--output", project(":forge").file("src/generated/resources").absolutePath
             programArgs "--existing", project(":common").file("src/main/resources/").absolutePath
