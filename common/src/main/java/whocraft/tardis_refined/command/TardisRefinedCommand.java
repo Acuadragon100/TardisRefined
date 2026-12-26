@@ -24,6 +24,7 @@ public class TardisRefinedCommand {
             dispatcher.register(Commands.literal(TardisRefined.MODID + "_dev").requires(commandSource -> commandSource.hasPermission(commandSource.getServer().getOperatorUserPermissionLevel()))
                     .then(CreateCommand.register(dispatcher)
                     ));
+
         }
     }
 

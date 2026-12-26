@@ -67,6 +67,7 @@ public class DualInteriorDoorModel extends ShellDoorModel {
         this.root().getAllParts().forEach(ModelPart::resetPose);
         setDoorPosition(open);
         this.root().getAllParts().forEach(modelPart -> modelPart.visible = false);
+
         this.portal.visible = true;
         portal.render(poseStack, vertexConsumer, packedLight, packedOverlay, FastColor.ARGB32.color(FastColor.ARGB32.alpha(color), 0, 0, 0));
     }
