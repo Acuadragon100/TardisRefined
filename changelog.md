@@ -43,3 +43,4 @@
 - Fixed materialize around not working in unloaded chunks.
 - Fixed materialize around bringing mobs along when taking off.
 - Fixed crash when relogging while TARDIS is unable to land.
+- Fixed the NeoForge version crashing on startup because the access wideners was never converted to an access transformer that NeoForge could understand.
