@@ -13,6 +13,7 @@ import net.neoforged.neoforge.event.TickEvent;
 import net.neoforged.neoforge.event.entity.item.ItemTossEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDestroyBlockEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import whocraft.tardis_refined.TardisRefined;
@@ -115,6 +116,11 @@ public class CommonBus {
             if (serverPlayer != null)
                 TardisHelper.handlePlayerJoinWorldEvents(serverPlayer);
         }
+    }
+
+    @SubscribeEvent
+    public static void onPunchBlock(PlayerInteractEvent.LeftClickBlock event) {
+        MiscHelper.onBlockPunched(event.getLevel(), event.getEntity(), event.getPos(), event.getHand(), event.getFace());
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
