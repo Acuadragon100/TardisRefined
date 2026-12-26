@@ -16,6 +16,7 @@ import whocraft.tardis_refined.common.network.NetworkManager;
 import net.minecraft.network.codec.StreamCodec;
 import whocraft.tardis_refined.common.tardis.TardisNavLocation;
 import whocraft.tardis_refined.common.tardis.TardisWaypoint;
+import whocraft.tardis_refined.common.tardis.control.Control;
 import whocraft.tardis_refined.common.tardis.manager.TardisPilotingManager;
 import whocraft.tardis_refined.common.tardis.manager.TardisWaypointManager;
 import whocraft.tardis_refined.common.util.PlayerUtil;
@@ -44,6 +45,7 @@ public record C2STravelToWaypoint(UUID waypointId) implements CustomPacketPayloa
         ServerLevel serverLevel = player.serverLevel();
 
         TardisLevelOperator.get(serverLevel).ifPresent(tardisLevelOperator -> {
+            if (Control.failIfLocked(tardisLevelOperator, player)) return;
             TardisWaypointManager tardisWaypointManager = tardisLevelOperator.getTardisWaypointManager();
 
             TardisWaypoint waypoint = tardisWaypointManager.getWaypointById(value.waypointId());
