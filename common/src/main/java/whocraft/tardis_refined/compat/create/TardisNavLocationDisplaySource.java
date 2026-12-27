@@ -32,7 +32,7 @@ public class TardisNavLocationDisplaySource extends DisplaySource {
                 List<MutableComponent> components = new ArrayList<>();
 
                 components.add(Component.translatable(ModMessages.POSITION, tardisNavLocation.getRealPosition().toShortString()));
-                components.add(Component.translatable(ModMessages.DIRECTION, tardisNavLocation.getDirection().getName()));
+                components.add(Component.translatable(ModMessages.DIRECTION, tardisNavLocation.getRealDirection().getName()));
                 components.add(Component.translatable(ModMessages.DIMENSION, MiscHelper.getDimensionNameWithSublevel(tardisNavLocation)));
 
                 return components;
