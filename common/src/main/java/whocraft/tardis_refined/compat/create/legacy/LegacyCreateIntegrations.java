@@ -31,7 +31,7 @@ public class LegacyCreateIntegrations {
     }
 
     private static void register(String id, Function<TardisLevelOperator, List<MutableComponent>> provider) {
-        DisplayBehaviour behaviour = AllDisplayBehaviours.register(new ResourceLocation(TardisRefined.MODID, id), new LegacyTardisDisplaySource(provider));
-        AllDisplayBehaviours.assignBlockEntity(behaviour, TRBlockEntityRegistry.FLIGHT_DETECTOR.get());
+        //DisplayBehaviour behaviour = AllDisplayBehaviours.register(new ResourceLocation(TardisRefined.MODID, id), new LegacyTardisDisplaySource(provider));
+        //AllDisplayBehaviours.assignBlockEntity(behaviour, TRBlockEntityRegistry.FLIGHT_DETECTOR.get());
     }
 }
