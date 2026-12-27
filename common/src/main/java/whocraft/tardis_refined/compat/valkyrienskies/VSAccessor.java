@@ -106,7 +106,7 @@ public class VSAccessor implements SublevelAccessor {
         public Optional<Component> description() {
             return Optional.of(
                     Component.literal(
-                            "[Valkyrien Skies] " + Optional.ofNullable(ship.getSlug()).orElse(
+                            "[VS] " + Optional.ofNullable(ship.getSlug()).orElse(
                                     ship.getId() + ""
                             )
                     )
