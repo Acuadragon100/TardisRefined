@@ -61,7 +61,7 @@ public class VSAccessor implements SublevelAccessor {
 
         @Override
         public Vector3d toMainLevelAccurateDirection(Direction direction) {
-            return SublevelAccessor.directionToVector(ship.getShipToWorld().transformDirection(directionToVector(direction)));
+            return ship.getShipToWorld().transformDirection(SublevelAccessor.directionToVector(direction));
         }
 
         @Override
@@ -79,7 +79,6 @@ public class VSAccessor implements SublevelAccessor {
                     min, max
             );
             return new AABB(min.x, min.y, min.z, max.x, max.y, max.z);
-            return aabb;
         }
 
         @Override
@@ -89,7 +88,7 @@ public class VSAccessor implements SublevelAccessor {
 
         @Override
         public Vec3 toMainLevelRotation(Vec3 direction) {
-            return vectorToVector(ship.getShipToWorld().transformDirection(vectorToVector(direction)))
+            return SublevelAccessor.vectorToVector(ship.getShipToWorld().transformDirection(SublevelAccessor.vectorToVector(direction)));
         }
 
         @Override
@@ -163,6 +162,8 @@ public class VSAccessor implements SublevelAccessor {
 
     @Override
     public Optional<Sublevel> getContainingSublevelIfLoaded(Level level, Position position) {
-        return Optional.empty();
+        return Optional.ofNullable(VSGameUtilsKt.getShipManagingPos(level, position)).map(
+                VSShip::new
+        );
     }
 }
