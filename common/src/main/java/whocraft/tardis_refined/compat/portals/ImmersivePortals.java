@@ -427,7 +427,7 @@ public class ImmersivePortals {
 	    );
 	    axisW = sub.get().toMainLevelRotation(axisW);
 	    axisH = sub.get().toMainLevelRotation(axisH);
-	    doorPos = sub.get().toMainLevelRotation(doorPos);
+	    doorPos = sub.get().toMainLevelPos(doorPos);
 	    return new PositionHolder(
 			    doorPos, axisW, axisH,
 			    isAirship(level, blockPos)
@@ -455,7 +455,7 @@ public class ImmersivePortals {
         );
         axisW = sub.get().toMainLevelRotation(axisW);
         axisH = sub.get().toMainLevelRotation(axisH);
-        doorPos = sub.get().toMainLevelRotation(doorPos);
+        doorPos = sub.get().toMainLevelPos(doorPos);
         return new PositionHolder(
 				doorPos, axisW, axisH,
 		        isAirship(level, blockPos)
