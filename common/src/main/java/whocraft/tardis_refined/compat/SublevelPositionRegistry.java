@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import whocraft.tardis_refined.TardisRefined;
+import whocraft.tardis_refined.compat.valkyrienskies.VSAccessor;
 import whocraft.tardis_refined.registry.DeferredRegistry;
 
 import java.util.Optional;
@@ -39,7 +40,7 @@ public class SublevelPositionRegistry {
     static {
 	    DEFERRED.register("dummy", () -> Dummy.CODEC); // Needed because game crashes when registry is empty.
         if (ModCompatChecker.valkyrienSkies()) {
-            //DEFERRED.register("valkyrien_skies", () -> SableSublevelAccessor.LoadableSablePosition.CODEC);
+            DEFERRED.register("valkyrien_skies", () -> VSAccessor.VSPos.CODEC);
         }
     }
 }

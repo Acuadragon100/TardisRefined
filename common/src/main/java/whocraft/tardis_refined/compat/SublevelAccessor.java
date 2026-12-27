@@ -20,6 +20,7 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Math;
 import org.joml.Quaternionf;
 import org.joml.Vector3d;
+import whocraft.tardis_refined.compat.valkyrienskies.VSAccessor;
 
 import java.util.List;
 import java.util.Optional;
@@ -247,6 +248,9 @@ public interface SublevelAccessor {
     }
 
     static SublevelAccessor get() {
+        if (ModCompatChecker.valkyrienSkies()) {
+            return VSAccessor.getInstance();
+        }
         return DUMMY;
     }
 }

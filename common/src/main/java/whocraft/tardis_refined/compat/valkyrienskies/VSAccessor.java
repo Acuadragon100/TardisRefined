@@ -1,16 +1,19 @@
 package whocraft.tardis_refined.compat.valkyrienskies;
 
 import com.google.common.collect.Iterables;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Position;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 import org.joml.Vector3d;
@@ -21,11 +24,13 @@ import org.valkyrienskies.mod.common.VSGameUtilsKt;
 import org.valkyrienskies.mod.common.util.VectorConversionsMCKt;
 import whocraft.tardis_refined.compat.SublevelAccessor;
 
-import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
 
 public class VSAccessor implements SublevelAccessor {
+
+    private static final VSAccessor INSTANCE = new VSAccessor();
+
     public static class VSShip implements Sublevel {
 
         private final Ship ship;
@@ -110,6 +115,10 @@ public class VSAccessor implements SublevelAccessor {
 
     }
 
+    public static VSAccessor getInstance() {
+        return INSTANCE;
+    }
+
     @Override
     public boolean isChunkInSublevelSpace(Level level, ChunkPos pos) {
         return VS2ChunkAllocator.INSTANCE.isChunkInShipyardCompanion(pos.x, pos.z);
@@ -165,5 +174,48 @@ public class VSAccessor implements SublevelAccessor {
         return Optional.ofNullable(VSGameUtilsKt.getShipManagingPos(level, position)).map(
                 VSShip::new
         );
+    }
+
+    @Override
+    public Optional<LoadablePositionReference> getPositionReference(Level level, BlockPos pos) {
+        if (VSGameUtilsKt.getShipManagingPos(level, pos) != null) {
+            return Optional.of(new VSPos(level.dimension(), pos));
+        }
+        return Optional.empty();
+    }
+
+    // This does result in duplicate data being stored, but this is the easiest way to print the sublevel data in a way consistent with 1.21.1.
+    public record VSPos(ResourceKey<Level> dimension, BlockPos pos) implements LoadablePositionReference {
+
+        public static final MapCodec<VSPos> CODEC = RecordCodecBuilder.mapCodec(
+                instance -> instance.group(
+                        Level.RESOURCE_KEY_CODEC.fieldOf("dimension").forGetter(VSPos::dimension),
+                        BlockPos.CODEC.fieldOf("position").forGetter(VSPos::pos)
+                ).apply(instance, VSPos::new)
+        );
+
+        @Override
+        public Optional<PositionReference> tryLoad(MinecraftServer server) {
+            return Optional.ofNullable(
+                    VSGameUtilsKt.getShipManagingPos(server.getLevel(dimension), pos)
+            ).map(VSShip::new).map(
+                    ship -> new PositionReference() {
+                        @Override
+                        public Sublevel sublevel() {
+                            return ship;
+                        }
+
+                        @Override
+                        public Vec3 pos() {
+                            return Vec3.atBottomCenterOf(pos);
+                        }
+                    }
+            );
+        }
+
+        @Override
+        public MapCodec<? extends LoadablePositionReference> codec() {
+            return CODEC;
+        }
     }
 }
