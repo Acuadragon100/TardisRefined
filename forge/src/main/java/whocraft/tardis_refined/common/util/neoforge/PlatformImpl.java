@@ -5,10 +5,12 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.fml.loading.FMLLoader;
+import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.fml.loading.LoadingModList;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import net.neoforged.neoforgespi.language.IModInfo;
 
+import java.nio.file.Path;
 import java.util.Collection;
 
 public class PlatformImpl {
@@ -45,6 +47,10 @@ public class PlatformImpl {
         return ModList.get().getModContainerById(namespace)
                 .map(modContainer -> modContainer.getModInfo().getDisplayName())
                 .orElse(namespace);
+    }
+
+    public static Path getConfigFolder() {
+        return FMLPaths.CONFIGDIR.get();
     }
 
 }

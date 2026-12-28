@@ -7,12 +7,13 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import whocraft.tardis_refined.TardisRefined;
 import whocraft.tardis_refined.common.entity.ControlEntity;
+import whocraft.tardis_refined.constants.DatafixerConstants;
 
 public class TREntityRegistry {
 
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(TardisRefined.MODID, Registries.ENTITY_TYPE);
 
-    public static final RegistryHolder<EntityType<?>, EntityType<ControlEntity>> CONTROL_ENTITY = ENTITY_TYPES.register("console_control", () -> registerStatic(ControlEntity::new, MobCategory.MISC, 0.125F, 0.125F, 64, 40, "console_control"));
+    public static final RegistryHolder<EntityType<?>, EntityType<ControlEntity>> CONTROL_ENTITY = ENTITY_TYPES.register(DatafixerConstants.CONTROL.getPath(), () -> registerStatic(ControlEntity::new, MobCategory.MISC, 0.125F, 0.125F, 64, 40, DatafixerConstants.CONTROL.getPath()));
 
     /**
      * @param factory

@@ -25,8 +25,6 @@ import whocraft.tardis_refined.compat.portals.ImmersivePortals;
 import whocraft.tardis_refined.compat.portals.neoforge.PortalsCompatForge;
 import whocraft.tardis_refined.compat.trinkets.CuriosUtil;
 
-import java.util.concurrent.CompletableFuture;
-
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;

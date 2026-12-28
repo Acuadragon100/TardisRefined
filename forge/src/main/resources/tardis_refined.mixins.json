@@ -5,12 +5,13 @@
   "compatibilityLevel": "JAVA_17",
   "mixins": [
     "ClientHooksMixin",
+    "DataFixTypesAccessor",
     "DatagenModLoaderMixin",
     "ReloadableResourceManagerMixin"
   ],
   "client": [
-    "ZeitonGlassBlockEntityMixin",
-    "LevelRendererMixin"
+    "LevelRendererMixin",
+    "ZeitonGlassBlockEntityMixin"
   ],
   "injectors": {
     "defaultRequire": 1

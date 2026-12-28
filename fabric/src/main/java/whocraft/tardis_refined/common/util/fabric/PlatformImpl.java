@@ -10,6 +10,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.server.MinecraftServer;
 import whocraft.tardis_refined.common.util.Platform;
 
+import java.nio.file.Path;
 import java.util.Collection;
 
 public class PlatformImpl {
@@ -66,6 +67,10 @@ public class PlatformImpl {
         return FabricLoader.getInstance().getModContainer(namespace)
                 .map(modContainer -> modContainer.getMetadata().getName())
                 .orElse(namespace);
+    }
+
+    public static Path getConfigFolder() {
+        return FabricLoader.getInstance().getConfigDir();
     }
 
 }

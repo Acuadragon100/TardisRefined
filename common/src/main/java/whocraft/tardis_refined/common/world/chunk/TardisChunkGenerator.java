@@ -1,17 +1,25 @@
 package whocraft.tardis_refined.common.world.chunk;
 
+import com.mojang.datafixers.util.Either;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.SectionPos;
+import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.WorldGenRegion;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.*;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.biome.BiomeSource;
+import net.minecraft.world.level.biome.FixedBiomeSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -24,12 +32,14 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlac
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 import whocraft.tardis_refined.TardisRefined;
+import whocraft.tardis_refined.common.world.ChunkGenerators;
 import whocraft.tardis_refined.compat.SublevelAccessor;
 import whocraft.tardis_refined.constants.TardisDimensionConstants;
 import whocraft.tardis_refined.mixin.StructureManagerAccessor;
 import whocraft.tardis_refined.registry.TRARSStructurePieceRegistry;
 import whocraft.tardis_refined.registry.TRBlockRegistry;
 
+import java.lang.reflect.Field;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -41,9 +51,22 @@ import static whocraft.tardis_refined.common.tardis.TardisArchitectureHandler.EY
 
 public class TardisChunkGenerator extends ChunkGenerator {
 
+    public static final MapCodec<BiomeSource> BIOME_SOURCE_CODEC_WITH_LEGACY_FALLBACK = Codec.mapEither(
+            BiomeSource.CODEC.fieldOf("biome_source"),
+            ExtraCodecs.retrieveContext((dynamicOps) -> {
+                if (dynamicOps instanceof RegistryOps<?> registryOps) {
+                    return registryOps.getter(ChunkGenerators.TARDIS_BIOME.registryKey()).flatMap(
+                            (registryInfo) -> registryInfo.get(ChunkGenerators.TARDIS_BIOME)
+                    ).map(FixedBiomeSource::new).map(DataResult::success).orElseGet(() -> DataResult.error(() -> "Can't find value: " + ChunkGenerators.TARDIS_BIOME));
+                } else {
+                    return DataResult.error(() -> "Not a registry ops");
+                }
+            })
+    ).xmap(Either::unwrap, Either::left);
+
     public static final MapCodec<TardisChunkGenerator> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
-                    BiomeSource.CODEC.fieldOf("biome_source").forGetter(tardisChunkGenerator -> tardisChunkGenerator.biomeSource)
+                    BIOME_SOURCE_CODEC_WITH_LEGACY_FALLBACK.forGetter(tardisChunkGenerator -> tardisChunkGenerator.biomeSource)
             ).apply(instance, instance.stable(TardisChunkGenerator::new))
     );
 

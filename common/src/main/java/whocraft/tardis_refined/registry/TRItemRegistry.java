@@ -8,6 +8,7 @@ import net.minecraft.world.item.Rarity;
 import whocraft.tardis_refined.TardisRefined;
 import whocraft.tardis_refined.common.items.*;
 import whocraft.tardis_refined.common.util.PlatformWarning;
+import whocraft.tardis_refined.constants.DatafixerConstants;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,7 +22,7 @@ public class TRItemRegistry {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(TardisRefined.MODID, Registries.ITEM);
     public static List<RegistryHolder<Item, ?>> TAB_ITEMS = new ArrayList<>();
     public static final RegistryHolder<Item, ?> KEY = register("tardis_key", () -> new KeyItem(new Item.Properties().stacksTo(1)), true);
-    public static final RegistryHolder<Item, ?> SCREWDRIVER = register("amethyst_screwdriver", () -> new ScrewdriverItem(new Item.Properties().stacksTo(1)), true);
+    public static final RegistryHolder<Item, ?> SCREWDRIVER = register(DatafixerConstants.SCREWDRIVER.getPath(), () -> new ScrewdriverItem(new Item.Properties().stacksTo(1)), true);
     public static final RegistryHolder<Item, ?> PATTERN_MANIPULATOR = register("pattern_manipulator", () -> new Item(new Item.Properties().stacksTo(1)), true);
     public static final RegistryHolder<Item, ?> DRILL = register("drill", () -> new DrillItem(new Item.Properties().stacksTo(1)), true);
 

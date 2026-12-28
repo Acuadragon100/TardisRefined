@@ -39,7 +39,7 @@ public class LegacyTardisChunkGeneratorV1_0 extends ChunkGenerator {
 
     public static final MapCodec<LegacyTardisChunkGeneratorV1_0> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
-                    BiomeSource.CODEC.fieldOf("biome_source").forGetter(tardisChunkGenerator -> tardisChunkGenerator.biomeSource)
+                   TardisChunkGenerator.BIOME_SOURCE_CODEC_WITH_LEGACY_FALLBACK.forGetter(tardisChunkGenerator -> tardisChunkGenerator.biomeSource)
             ).apply(instance, instance.stable(LegacyTardisChunkGeneratorV1_0::new))
     );
 
