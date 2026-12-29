@@ -11,6 +11,7 @@ import whocraft.tardis_refined.compat.valkyrienskies.VSAccessor;
 import whocraft.tardis_refined.registry.DeferredRegistry;
 
 import java.util.Optional;
+import java.util.function.Supplier;
 
 public class SublevelPositionRegistry {
     
@@ -18,7 +19,7 @@ public class SublevelPositionRegistry {
 
     public static final DeferredRegistry<MapCodec<? extends SublevelAccessor.LoadablePositionReference>> DEFERRED = DeferredRegistry.createCustom(TardisRefined.MODID, KEY, true);
 
-    public static final Registry<MapCodec<? extends SublevelAccessor.LoadablePositionReference>> REGISTRY = DEFERRED.getRegistry();
+    public static final Supplier<Registry<MapCodec<? extends SublevelAccessor.LoadablePositionReference>>> REGISTRY = DEFERRED::getRegistry;
 
 	private static class Dummy implements SublevelAccessor.LoadablePositionReference {
 

@@ -158,7 +158,7 @@ public interface SublevelAccessor {
 
     interface LoadablePositionReference {
 
-        Codec<LoadablePositionReference> CODEC = SublevelPositionRegistry.REGISTRY.byNameCodec().dispatch(
+        Codec<LoadablePositionReference> CODEC = SublevelPositionRegistry.REGISTRY.get().byNameCodec().dispatch(
                 LoadablePositionReference::codec, MapCodec::codec
         );
 
