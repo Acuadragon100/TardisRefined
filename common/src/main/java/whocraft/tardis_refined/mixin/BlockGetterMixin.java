@@ -1,4 +1,4 @@
-package whocraft.tardis_refined.mixin.fabric;
+package whocraft.tardis_refined.mixin;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
@@ -16,9 +16,8 @@ import whocraft.tardis_refined.common.block.shell.RedirectBlock;
 @Mixin(BlockGetter.class)
 public interface BlockGetterMixin {
 
-    // TODO Move this back to common module in future versions.
     @Inject(
-            method = "method_17743",
+            method = {"method_17743", "lambda$clip$2"},
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/world/level/BlockGetter;getFluidState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/FluidState;"

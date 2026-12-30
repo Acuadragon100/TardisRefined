@@ -4,7 +4,6 @@
   "package": "whocraft.tardis_refined.mixin.fabric",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "BlockGetterMixin",
     "BlockItemMixin",
     "MinecraftServerMixin",
     "ReloadableResourceManagerMixin"

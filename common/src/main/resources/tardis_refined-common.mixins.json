@@ -4,6 +4,7 @@
   "package": "whocraft.tardis_refined.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "BlockGetterMixin",
     "EndDragonFightAccessor",
     "EntityGetterMixin",
     "ItemEntityExperienceOrbMixin",
