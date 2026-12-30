@@ -14,12 +14,11 @@ import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import org.valkyrienskies.mod.common.world.RaycastUtilsKt;
 import whocraft.tardis_refined.common.block.shell.RedirectBlock;
 
 // Psuedo means the mixin fails silently instead of crashing.
 // This means we don't need to disable this mixin manually when Valkyrien Skies is missing.
-@Pseudo
+/*@Pseudo
 @Mixin(RaycastUtilsKt.class)
 public class RaycastUtilsKtMixin {
 
@@ -52,4 +51,4 @@ public class RaycastUtilsKtMixin {
         RedirectBlock.handleClip($this_vanillaClip, clipContext, orgPos, blockPos, blockState);
     }
 
-}
+}*/

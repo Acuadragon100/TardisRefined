@@ -18,8 +18,7 @@
     "VillagerGoalPackagesMixin",
     "VillagerMixin",
     "compat.sable.SubLevelAssemblyHelperMixin",
-    "compat.sable.SubLevelHoldingChunkMapAccessor",
-    "compat.valkyrien_skies.RaycastUtilsKtMixin"
+    "compat.sable.SubLevelHoldingChunkMapAccessor"
   ],
   "client": [
     "LocalPlayerMixin",
