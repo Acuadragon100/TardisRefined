@@ -59,14 +59,9 @@ public class TRConfig {
     public static class Common {
         public final ModConfigSpec.BooleanValue COMPATIBILITY_IP;
 
-        public final ModConfigSpec.BooleanValue IP_SUBLEVEL_COLLISION;
-
         public Common(ModConfigSpec.Builder builder) {
             builder.push("compatibility");
             COMPATIBILITY_IP = builder.comment("Toggle Immersive Portals compatibility (TR 2.0+). 2.0 has limited support").translation(ModMessages.CONFIG_IP_COMPAT).define("immersive_portals_support", true);
-            builder.push("immersive_portals_sublevels");
-            IP_SUBLEVEL_COLLISION = builder.comment("If false, the TARDIS door's collision box will be disabled when opened on a sublevel if teleportation_mode_sublevels is set to PORTAL.").translation(ModMessages.CONFIG_IP_SUBLEVEL_COLLISION).define("open_door_sublevel_collision", true);
-            builder.pop();
             builder.pop();
         }
 

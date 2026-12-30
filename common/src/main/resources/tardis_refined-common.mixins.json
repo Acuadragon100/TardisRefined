@@ -12,12 +12,14 @@
     "MinecraftServerStorageAccessor",
     "PistonBaseBlockMixin",
     "PlayerEntityMixin",
+    "ServerGamePacketListenerImplMixin",
     "ServerPlayerMixin",
     "StructureManagerAccessor",
     "VillagerGoalPackagesMixin",
     "VillagerMixin",
     "compat.sable.SubLevelAssemblyHelperMixin",
-    "compat.sable.SubLevelHoldingChunkMapAccessor"
+    "compat.sable.SubLevelHoldingChunkMapAccessor",
+    "compat.valkyrien_skies.RaycastUtilsKtMixin"
   ],
   "client": [
     "LocalPlayerMixin",
@@ -35,5 +37,8 @@
   ],
   "injectors": {
     "defaultRequire": 1
+  },
+  "mixinextras": {
+    "minVersion": "0.5.0"
   }
 }
