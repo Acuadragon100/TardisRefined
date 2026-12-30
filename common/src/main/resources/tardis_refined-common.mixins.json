@@ -18,6 +18,7 @@
     "StructureManagerAccessor",
     "VillagerGoalPackagesMixin",
     "VillagerMixin",
+    "compat.sable.BlockGetterSableMixin",
     "compat.sable.SubLevelAssemblyHelperMixin",
     "compat.sable.SubLevelHoldingChunkMapAccessor"
   ],

@@ -91,6 +91,9 @@ allprojects {
             name = 'ParchmentMC'
             url = 'https://maven.parchmentmc.org'
         }
+
+        // MixinSquared
+        maven { url = "https://maven.bawnorton.com/releases" }
         
         // Sable
         exclusiveContent {
