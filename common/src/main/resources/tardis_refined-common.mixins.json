@@ -14,8 +14,7 @@
     "ServerGamePacketListenerImplMixin",
     "ServerPlayerMixin",
     "VillagerGoalPackagesMixin",
-    "VillagerMixin",
-    "compat.valkyrien_skies.RaycastUtilsKtMixin"
+    "VillagerMixin"
   ],
   "client": [
     "LocalPlayerMixin",
