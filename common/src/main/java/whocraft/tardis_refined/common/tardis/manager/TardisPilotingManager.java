@@ -791,14 +791,6 @@ public class TardisPilotingManager extends TickableHandler {
         return isInFlight && ticksTakingOff <= 0 && (distanceCovered >= flightDistance || this.autoLand) && !this.isCrashing;
     }
 
-    /**
-     * No longer used, changing the target location while in flight will automatically recalculate flight.
-     */
-    @Deprecated(forRemoval = true)
-    public void recalculateFlightDistance() {
-
-    }
-
     public int calculateFlightDistance(TardisNavLocation startingPoint, TardisNavLocation endingPoint) {
         BlockPos startingPointPos = startingPoint.getRealPosition();
         BlockPos endingPointPos = endingPoint.getRealPosition();
